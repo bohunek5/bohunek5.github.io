@@ -1,142 +1,146 @@
 /* ==========================================================================
-   LIK CZARTER — Jasny Styl Żeglarski Premium (Mazury · Koła Sterowe · Światło)
-   Paleta inspirowana słoneczną wodą i płótnem żaglowym (wibe Dziki Harsz × Mundi)
-   Zgodność: Modern Web Guidance (color-scheme, :has, dialog:modal overscroll,
-             :focus-visible, compositor motion, prefers-reduced-motion)
+   LIK CZARTER — Jasny Styl Żeglarski Premium (Od zera · Zero nachodzeń)
+   Typografia: Fraunces + DM Sans (self-hosted SIL OFL, pełne polskie znaki)
+   Paleta: Czysta biel #FFFFFF + płótno żaglowe #FAF8F3 + piasek #F3EFE6
+           + morski granat #0B2E42 (tekst) + ciepły tek/mosiądz #C27D2C
+   Standardy: Modern Web Guidance (native <dialog closedby="any">,
+              overscroll-behavior: contain, :focus-visible, fetchpriority,
+              prefers-reduced-motion, WCAG 2.2.2 Pause)
    ========================================================================== */
 
+@font-face {
+  font-family: "DM Sans";
+  src: url("./assets/fonts/dm-sans-latin-ext.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  unicode-range: U+0100-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("./assets/fonts/dm-sans-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("./assets/fonts/fraunces-latin-ext.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("./assets/fonts/fraunces-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
-  color-scheme: light dark;
-}
-
-:root:has(> head > meta[name="color-scheme"][content="dark"]) {
-  color-scheme: dark;
-}
-
-:root:has(> head > meta[name="color-scheme"][content="light"]) {
   color-scheme: light;
-}
 
-:root {
-  /* Jasna, słoneczna paleta żeglarska: płótno żaglowe + piasek + mosiądz + morski granat */
-  --bg: #f8f7f2;
-  --bg-oklch: oklch(0.975 0.008 92);
-  --cream: #f0ece2;
-  --surface: #ffffff;
-  --surface-alt: #f4f1e8;
-  --surface-sky: #ebf4fa;
-  --surface-elevated: #ffffff;
-  --border: #ddd7c8;
-  --border-strong: #c4bba6;
+  /* Zawsze jasna, słoneczna, oddychająca paleta mazurska */
+  --white: #ffffff;
+  --paper: #faf8f3;
+  --sand: #f3efe6;
+  --sky: #eaf4fa;
+  --sky-border: #cde2ee;
 
-  --navy: #003349;
-  --navy-mid: #0b5678;
-  --navy-soft: #e6f1f6;
-  --teal: #0c7490;
-  --teal-soft: #e2f3f7;
+  --navy: #0b2e42;
+  --navy-mid: #165574;
+  --navy-soft: #eef5f9;
 
-  /* Ciepły mosiądz i żeglarski bursztyn */
-  --brass: #b77d49;
-  --brass-deep: #8f5c2e;
-  --brass-soft: #f7eedc;
-  --accent: #c97a16;
-  --accent-hover: #a8620c;
-  --accent-ink: #ffffff;
-  --accent-soft: #fbf1d8;
+  --brass: #c27d2c;
+  --brass-hover: #a5651d;
+  --brass-deep: #8b5416;
+  --brass-soft: #fbf2e3;
 
-  --ink: #07293a;
-  --ink-secondary: #395564;
-  --ink-muted: #587280;
-  --focus: #0b5678;
+  --ink: #102a3a;
+  --ink-secondary: #415b6b;
+  --ink-muted: #657d8b;
+  --line: #e4dfd4;
+  --line-strong: #cfc8b8;
 
-  --shadow-sm: 0 2px 10px rgba(0, 51, 73, 0.055);
-  --shadow-md: 0 12px 30px rgba(0, 51, 73, 0.09);
-  --shadow-lg: 0 20px 48px rgba(0, 51, 73, 0.13);
+  --shadow-xs: 0 2px 8px rgba(11, 46, 66, 0.045);
+  --shadow-sm: 0 8px 24px rgba(11, 46, 66, 0.065);
+  --shadow-md: 0 18px 44px rgba(11, 46, 66, 0.09);
 
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
   --radius-pill: 999px;
 
-  --font-sans: "Segoe UI", "Inter", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-  --font-display: Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
   --container: 1240px;
+  --gutter: clamp(18px, 3.6vw, 40px);
 }
 
-html[data-theme="dark"] {
-  --bg: #092130;
-  --bg-oklch: oklch(0.22 0.035 230);
-  --cream: #0f2c3e;
-  --surface: #113044;
-  --surface-alt: #163950;
-  --surface-sky: #153b52;
-  --surface-elevated: #173c53;
-  --border: #28516b;
-  --border-strong: #396b8a;
-
-  --navy: #f3efe4;
-  --navy-mid: #8fd0ef;
-  --navy-soft: #1a445d;
-  --teal: #49c6e5;
-  --teal-soft: #123e54;
-
-  --brass: #e4b679;
-  --brass-deep: #f0ca96;
-  --brass-soft: rgba(228, 182, 121, 0.15);
-  --accent: #e59a28;
-  --accent-hover: #f3ae42;
-  --accent-ink: #08202e;
-  --accent-soft: rgba(229, 154, 40, 0.18);
-
-  --ink: #f3f1ea;
-  --ink-secondary: #c9dce6;
-  --ink-muted: #98b8c9;
-  --focus: #f3ca82;
-
-  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.24);
-  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.34);
-  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.48);
+*, *::before, *::after {
+  box-sizing: border-box;
 }
-
-*, *::before, *::after { box-sizing: border-box; }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 96px;
+  scroll-padding-top: 90px;
 }
 
 body {
   margin: 0;
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--ink);
-  background-color: var(--bg);
+  background: var(--paper);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
-img { display: block; max-width: 100%; height: auto; }
-a { color: inherit; text-decoration: none; }
-button, input, select, textarea { font: inherit; color: inherit; }
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button, a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
 
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 3px solid var(--focus);
+  outline: 2.5px solid var(--brass);
   outline-offset: 3px;
 }
 
 .skip-link {
-  position: absolute;
-  left: -9999px;
-  top: 10px;
-  z-index: 999;
-  padding: 10px 18px;
+  position: fixed;
+  left: 14px;
+  top: -120px;
+  z-index: 200;
+  padding: 12px 20px;
   border-radius: var(--radius-sm);
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--navy);
+  color: var(--white);
   font-weight: 700;
 }
-.skip-link:focus { left: 14px; }
+.skip-link:focus { top: 14px; }
 
 .sr-only {
   position: absolute;
@@ -152,98 +156,145 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .container {
   width: 100%;
-  max-width: var(--container);
+  max-width: calc(var(--container) + var(--gutter) * 2);
   margin: 0 auto;
-  padding-inline: clamp(16px, 3vw, 28px);
+  padding-inline: var(--gutter);
 }
 
 /* ==========================================================================
-   1. JASNY PASEK KONTAKTOWY + NAGŁÓWEK Z OBRACAJĄCYM SIĘ KOŁEM STEROWYM
+   1. PRZYCISKI I LINIE ŻEGLARSKIE (ZERO NACHODZEŃ)
    ========================================================================== */
-.topbar {
-  background: var(--cream);
-  color: var(--ink-secondary);
-  font-size: 13px;
-  border-bottom: 1px solid var(--border);
-}
-
-.topbar__inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 18px;
-  min-height: 40px;
-  padding-block: 6px;
-}
-
-.topbar__left,
-.topbar__right {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 16px;
-}
-
-.topbar__badge {
+.btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 3px 11px;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 11px 22px;
   border-radius: var(--radius-pill);
-  background: var(--surface);
-  border: 1px solid var(--brass);
-  color: var(--navy);
-  font-weight: 700;
-  font-size: 12px;
-}
-
-.topbar__link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--navy);
-  font-weight: 700;
-  transition: color 160ms ease-out;
-}
-.topbar__link:hover { color: var(--brass-deep); }
-
-.theme-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  padding: 5px 13px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
-  color: var(--navy);
-  font-size: 12.5px;
-  font-weight: 700;
+  border: 1.5px solid transparent;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.2;
   cursor: pointer;
-  transition: background-color 160ms ease-out, border-color 160ms ease-out;
+  white-space: nowrap;
+  transition: background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out, transform 140ms ease-out, box-shadow 160ms ease-out;
 }
-.theme-btn:hover {
+.btn:active { transform: scale(0.985); }
+
+.btn--primary {
+  background: var(--brass);
+  color: var(--white);
+  box-shadow: 0 6px 18px rgba(194, 125, 44, 0.26);
+}
+.btn--primary:hover {
+  background: var(--brass-hover);
+  box-shadow: 0 8px 22px rgba(194, 125, 44, 0.34);
+}
+
+.btn--navy {
+  background: var(--navy);
+  color: var(--white);
+}
+.btn--navy:hover {
+  background: var(--navy-mid);
+}
+
+.btn--outline {
+  background: var(--white);
+  color: var(--navy);
+  border-color: var(--line-strong);
+}
+.btn--outline:hover {
   background: var(--navy-soft);
   border-color: var(--navy-mid);
 }
 
+.btn--sm {
+  min-height: 42px;
+  padding: 9px 16px;
+  font-size: 13.5px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass-deep);
+}
+
+.eyebrow svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--brass);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid var(--brass);
+  transition: color 150ms ease-out, gap 150ms ease-out;
+}
+.text-link:hover {
+  color: var(--brass-deep);
+  gap: 14px;
+}
+
+/* Czysty, przestrzenny separator żeglarski z kołem sterowym */
+.helm-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  max-width: 480px;
+  margin: 0 auto;
+  padding-block: 10px;
+  color: var(--brass);
+}
+.helm-divider::before,
+.helm-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-strong), var(--brass));
+}
+.helm-divider::after {
+  background: linear-gradient(90deg, var(--brass), var(--line-strong), transparent);
+}
+.helm-divider svg {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   2. JEDEN CZYSTY, JASNY NAGŁÓWEK (ZERO PRZEŁADOWANIA I ZERO NACHODZEŃ)
+   ========================================================================== */
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 60;
-  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  z-index: 80;
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-  box-shadow: 0 3px 18px rgba(0, 51, 73, 0.05);
+  border-bottom: 1px solid var(--line);
 }
 
 .site-header__inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  min-height: 78px;
+  gap: 20px;
+  min-height: 76px;
   padding-block: 8px;
 }
 
@@ -254,48 +305,18 @@ button, input, select, textarea { font: inherit; color: inherit; }
   flex-shrink: 0;
 }
 
-/* Znak żeglarski: oryginalne logo LIK + obracające się mosiężne koło sterowe (wibe Dziki Harsz) */
-.brand__emblem {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 58px;
-  height: 58px;
-}
-
-.brand__wheel {
-  position: absolute;
-  inset: -6px;
-  width: calc(100% + 12px);
-  height: calc(100% + 12px);
-  color: var(--brass);
-  opacity: 0.68;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .brand__wheel {
-    animation: lik-helm-spin 42s linear infinite;
-  }
-}
-
-@keyframes lik-helm-spin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-
 .brand__logo {
-  position: relative;
-  z-index: 1;
-  width: 44px;
-  height: 42px;
+  width: 48px;
+  height: 46px;
   object-fit: contain;
-  transition: filter 200ms ease-out;
+  flex-shrink: 0;
 }
 
-html[data-theme="dark"] .brand__logo {
-  filter: brightness(0) invert(1) opacity(0.95);
+.brand__divider {
+  width: 1px;
+  height: 30px;
+  background: var(--line-strong);
+  flex-shrink: 0;
 }
 
 .brand__text {
@@ -305,17 +326,17 @@ html[data-theme="dark"] .brand__logo {
 }
 
 .brand__name {
-  font-family: var(--font-display);
+  font-family: var(--font-serif);
   font-size: 20px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   color: var(--navy);
 }
 
 .brand__sub {
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--brass-deep);
 }
@@ -323,288 +344,220 @@ html[data-theme="dark"] .brand__logo {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 26px;
 }
 
 .main-nav a {
+  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 8px 13px;
-  border-radius: var(--radius-sm);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-secondary);
-  transition: background-color 150ms ease-out, color 150ms ease-out;
+  transition: color 150ms ease-out;
 }
 
-.main-nav a:hover {
-  background: var(--navy-soft);
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 1.5px;
+  background: var(--brass);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease-out;
+}
+
+.main-nav a:hover,
+.main-nav a[aria-current="page"] {
   color: var(--navy);
+}
+.main-nav a:hover::after,
+.main-nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.main-nav a.main-nav__cta,
+.main-nav .main-nav__phone {
+  display: none;
 }
 
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
-}
-
-.mobile-menu-btn,
-.mobile-call-btn {
-  display: none;
-  min-width: 44px;
-  min-height: 44px;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
-  color: var(--navy);
-  cursor: pointer;
-}
-
-.mobile-call-btn {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
-}
-
-.main-nav a.main-nav__cta {
-  display: none;
-}
-
-/* ==========================================================================
-   2. PRZYCISKI + ŻEGLARSKIE SEPARATORY Z LINĄ I KOŁEM STEROWYM
-   ========================================================================== */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 10px 21px;
-  border-radius: var(--radius-pill);
-  border: 1px solid transparent;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.2;
-  cursor: pointer;
-  white-space: nowrap;
-  touch-action: manipulation;
-  transition: transform 140ms ease-out, background-color 160ms ease-out, border-color 160ms ease-out, box-shadow 160ms ease-out;
-}
-.btn:active { transform: scale(0.98); }
-
-.btn--primary {
-  background: var(--accent);
-  color: var(--accent-ink);
-  box-shadow: 0 4px 14px rgba(183, 125, 73, 0.32);
-}
-.btn--primary:hover {
-  background: var(--accent-hover);
-  box-shadow: 0 6px 20px rgba(183, 125, 73, 0.42);
-}
-
-.btn--navy {
-  background: #003349;
-  color: #ffffff;
-}
-.btn--navy:hover { background: #0b5678; }
-html[data-theme="dark"] .btn--navy { background: #1e5c7c; color: #ffffff; }
-
-.btn--outline {
-  background: var(--surface);
-  color: var(--navy);
-  border-color: var(--border-strong);
-}
-.btn--outline:hover {
-  background: var(--navy-soft);
-  border-color: var(--navy-mid);
-}
-
-.btn--sm {
-  min-height: 40px;
-  padding: 8px 15px;
-  font-size: 13px;
-}
-
-/* Separator żeglarski: pleciona lina + mosiężne koło sterowe pośrodku */
-.nautical-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  margin: 0 auto;
-  padding-block: 18px;
-  max-width: 580px;
-  color: var(--brass);
-}
-
-.nautical-divider::before,
-.nautical-divider::after {
-  content: "";
-  flex: 1;
-  height: 2px;
-  background: repeating-linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--brass) 62%, transparent) 0 10px,
-    transparent 10px 15px
-  );
-  border-radius: 2px;
-}
-
-.nautical-divider svg {
-  width: 34px;
-  height: 34px;
+  gap: 14px;
   flex-shrink: 0;
 }
 
+.header-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+  white-space: nowrap;
+  padding: 8px 4px;
+}
+.header-phone svg {
+  color: var(--brass);
+  flex-shrink: 0;
+}
+.header-phone:hover {
+  color: var(--brass-deep);
+}
+
+.mobile-call-btn,
+.mobile-menu-btn {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--white);
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.mobile-call-btn {
+  background: var(--brass);
+  border-color: var(--brass);
+  color: var(--white);
+}
+
 /* ==========================================================================
-   3. JASNY, SŁONECZNY HERO Z ŁAGODNYM PRZEJŚCIEM W PŁÓTNO (#f8f7f2)
+   3. SŁONECZNY, JASNY HERO Z KOŁEM STEROWYM (ZERO CIEMNEJ ZASŁONY!)
    ========================================================================== */
 .hero {
   position: relative;
-  color: #ffffff;
-  background: #d9eaf5;
-  padding-bottom: 72px;
+  background: var(--paper);
   overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero__stage {
+  position: relative;
+  min-height: clamp(500px, 64vh, 660px);
+  display: flex;
+  align-items: center;
 }
 
 .hero__media {
   position: absolute;
   inset: 0;
-  overflow: hidden;
+  z-index: 0;
 }
 
 .hero__img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 42%;
+  object-position: 68% 48%;
 }
 
-/* Lekki, słoneczny filtr: chroni czytelność białego tekstu po lewej, ale NIE ściemnia nieba ani masztów,
-   a na dole płynnie rozpływa się w jasne płótno żaglowe (#f8f7f2) jak na Dzikim Harszu! */
-.hero__scrim {
+/* JASNA, SŁONECZNA POŚWIATA PO LEWEJ — zero czarnego mroku! */
+.hero__wash {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(95deg, rgba(0, 40, 62, 0.85) 0%, rgba(0, 51, 73, 0.60) 48%, rgba(0, 51, 73, 0.12) 86%),
-    linear-gradient(0deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 78%, transparent) 10%, transparent 34%);
+    linear-gradient(96deg,
+      rgba(250, 248, 243, 0.96) 0%,
+      rgba(250, 248, 243, 0.89) 31%,
+      rgba(250, 248, 243, 0.52) 47%,
+      rgba(250, 248, 243, 0.0) 64%),
+    linear-gradient(0deg,
+      var(--paper) 0%,
+      rgba(250, 248, 243, 0.0) 14%);
 }
 
-/* Dekoracyjny znak wodny dużego koła sterowego na prawym skraju Hero */
-.hero__helm-watermark {
-  position: absolute;
-  right: 3%;
-  top: 46%;
-  transform: translateY(-50%);
-  width: clamp(240px, 24vw, 340px);
-  height: clamp(240px, 24vw, 340px);
-  color: rgba(255, 248, 224, 0.34);
-  filter: drop-shadow(0 4px 18px rgba(0, 36, 56, 0.42));
-  pointer-events: none;
-  z-index: 1;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero__helm-watermark {
-    animation: lik-helm-watermark 75s linear infinite;
-  }
-}
-
-@keyframes lik-helm-watermark {
-  from { transform: translateY(-50%) rotate(0deg); }
-  to   { transform: translateY(-50%) rotate(360deg); }
-}
-
-.hero__content {
+.hero__inner {
   position: relative;
   z-index: 2;
-  padding-block: clamp(44px, 5.5vw, 72px) clamp(56px, 6vw, 82px);
-  max-width: 740px;
+  padding-block: clamp(44px, 6vw, 76px);
 }
 
-.hero__eyebrow {
+.hero__copy {
+  max-width: 560px;
+}
+
+.hero__pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 6px 14px;
   border-radius: var(--radius-pill);
-  background: rgba(248, 247, 242, 0.92);
-  border: 1px solid rgba(183, 125, 73, 0.5);
-  font-size: 12.5px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  background: var(--white);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-xs);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #003349;
-  margin-bottom: 18px;
-  box-shadow: 0 4px 16px rgba(0, 35, 52, 0.16);
+  color: var(--navy);
+  margin-bottom: 20px;
+}
+
+.hero__pill svg {
+  width: 15px;
+  height: 15px;
+  color: var(--brass);
 }
 
 .hero h1 {
-  margin: 0 0 14px;
-  font-family: var(--font-display);
-  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  color: #ffffff;
-  text-shadow: 0 2px 18px rgba(0, 32, 48, 0.45);
+  margin: 0 0 18px;
+  font-family: var(--font-serif);
+  font-size: clamp(2.35rem, 4.5vw, 3.65rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--navy);
 }
 
 .hero h1 em {
-  font-style: normal;
-  color: #fde4b4;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--brass-deep);
 }
 
 .hero__lead {
-  margin: 0 0 22px;
-  max-width: 56ch;
-  font-size: clamp(1rem, 1.45vw, 1.14rem);
-  color: #f6f8fa;
-  text-shadow: 0 1px 10px rgba(0, 30, 46, 0.5);
-  line-height: 1.55;
+  margin: 0 0 28px;
+  max-width: 48ch;
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  line-height: 1.65;
+  color: var(--ink-secondary);
 }
 
-.hero__quick-stats {
+.hero__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 18px;
-  font-size: 13.5px;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-.hero__quick-stats span {
-  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border-radius: var(--radius-pill);
-  background: rgba(0, 44, 66, 0.56);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  gap: 12px;
 }
 
-/* Pływający pasek wyszukiwarki nad krawędzią Hero */
-.finder-wrap {
-  position: relative;
-  z-index: 10;
-  margin-top: -54px;
+/* ==========================================================================
+   4. WYSZUKIWARKA SEZONU 2026 + PASEK ZAUFANIA (BEZ UJEMNYCH MARGINESÓW)
+   ========================================================================== */
+.finder-section {
+  background: var(--paper);
+  padding-block: 28px 36px;
 }
 
 .finder-bar {
   display: grid;
-  grid-template-columns: 1.35fr 0.85fr 1fr auto;
+  grid-template-columns: 1.35fr 0.85fr 1.05fr auto;
   align-items: end;
-  gap: 14px;
-  padding: 18px 22px;
+  gap: 16px;
+  padding: 20px 24px;
   border-radius: var(--radius-lg);
-  background: var(--surface-elevated);
-  border: 1.5px solid var(--border);
+  background: var(--white);
+  border: 1px solid var(--line);
   border-top: 3px solid var(--brass);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-sm);
 }
 
 .field {
@@ -615,10 +568,10 @@ html[data-theme="dark"] .btn--navy { background: #1e5c7c; color: #ffffff; }
 }
 
 .field label {
-  font-size: 11.5px;
-  font-weight: 800;
+  font-size: 11px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.09em;
   color: var(--ink-muted);
 }
 
@@ -629,38 +582,39 @@ html[data-theme="dark"] .btn--navy { background: #1e5c7c; color: #ffffff; }
 .field input[type="date"],
 .field textarea {
   width: 100%;
-  min-height: 44px;
+  min-height: 46px;
   padding: 10px 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--white);
   color: var(--ink);
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 14.5px;
+  font-weight: 500;
   transition: border-color 150ms ease-out;
 }
-
 .field select:hover,
 .field input:hover,
-.field textarea:hover { border-color: var(--navy-mid); }
+.field textarea:hover {
+  border-color: var(--navy-mid);
+}
 
 .stepper {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 48px;
-  padding: 3px 4px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
+  min-height: 46px;
+  padding: 2px 3px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--white);
 }
 
 .stepper button {
   width: 40px;
   height: 40px;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background: var(--surface-alt);
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper);
   color: var(--navy);
   font-size: 18px;
   font-weight: 700;
@@ -668,102 +622,123 @@ html[data-theme="dark"] .btn--navy { background: #1e5c7c; color: #ffffff; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: background-color 140ms ease-out;
 }
-.stepper button:hover { background: var(--navy-soft); border-color: var(--navy-mid); }
+.stepper button:hover {
+  background: var(--navy-soft);
+}
 
 .stepper__val {
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 700;
-  padding-inline: 8px;
   color: var(--navy);
+  padding-inline: 8px;
 }
 
-/* ==========================================================================
-   4. PASMO PODRÓŻY ŻEGLARSKIEJ 01 → 02 → 03 → 04 (WIBE DZIKI HARSZ!)
-   ========================================================================== */
-.journey-strip {
-  margin-top: 28px;
-  padding: 24px 26px 20px;
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
-}
-
-.journey-strip__head {
+/* Czysty pasek zaufania (w stylu Mundi, na jasnym tle) */
+.trust-strip {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 20px;
+  justify-content: center;
+  gap: 14px 32px;
+  margin-top: 22px;
+  padding-top: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
 }
 
-.journey-strip__eyebrow {
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--navy);
+.trust-item {
   display: inline-flex;
   align-items: center;
   gap: 8px;
 }
 
+.trust-item svg {
+  width: 18px;
+  height: 18px;
+  color: var(--brass);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   5. 4-KROKOWA PODRÓŻ ŻEGLARSKA NA CZYSTEJ BIELI (WIBE DZIKI HARSZ!)
+   ========================================================================== */
+.journey-band {
+  background: var(--white);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding-block: clamp(44px, 5vw, 68px);
+}
+
+.journey-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 34px;
+}
+
 .journey-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
+  gap: 28px;
 }
 
 .journey-step {
-  position: relative;
-  padding-top: 4px;
+  display: flex;
+  flex-direction: column;
 }
 
 .journey-step__top {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: 14px;
+  margin-bottom: 18px;
 }
 
-.journey-step__icon {
-  width: 54px;
-  height: 54px;
-  border-radius: 14px;
-  background: var(--surface-sky);
-  border: 1.5px solid color-mix(in srgb, var(--brass) 40%, var(--border));
-  color: var(--navy);
-  display: inline-flex;
+.journey-step__art {
+  width: 78px;
+  height: 78px;
+  flex-shrink: 0;
+  display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-  transition: transform 200ms ease-out, border-color 200ms ease-out, background-color 200ms ease-out;
+  border-radius: 16px;
+  background: var(--white);
+  transition: transform 240ms ease-out;
 }
 
-.journey-step.is-active .journey-step__icon {
-  background: var(--brass-soft);
-  border-color: var(--brass);
-  transform: translateY(-2px);
+.journey-step__art img {
+  width: 74px;
+  height: 74px;
+  object-fit: contain;
+}
+
+.journey-step.is-active .journey-step__art {
+  transform: translateY(-4px) scale(1.04);
 }
 
 .journey-step__line {
   flex: 1;
-  height: 2px;
-  background: var(--border);
-  border-radius: 2px;
+  height: 1.5px;
+  background: var(--line);
   overflow: hidden;
 }
 
 .journey-step__line > span {
   display: block;
-  height: 100%;
   width: 100%;
-  background: var(--navy-mid);
+  height: 100%;
+  background: var(--navy);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 420ms ease-out;
+  transition: transform 460ms ease-out;
 }
 
 .journey-step.is-done .journey-step__line > span,
@@ -772,13 +747,13 @@ html[data-theme="dark"] .btn--navy { background: #1e5c7c; color: #ffffff; }
 }
 
 .journey-step__num {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--line-strong);
   color: var(--ink-muted);
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -787,68 +762,114 @@ html[data-theme="dark"] .btn--navy { background: #1e5c7c; color: #ffffff; }
 }
 
 .journey-step.is-active .journey-step__num {
-  background: #003349;
-  border-color: #003349;
-  color: #ffffff;
-}
-html[data-theme="dark"] .journey-step.is-active .journey-step__num {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #08202e;
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
 }
 
 .journey-step strong {
   display: block;
-  font-size: 15px;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 500;
   color: var(--navy);
-  margin-bottom: 4px;
+  margin-bottom: 6px;
+  line-height: 1.25;
 }
 
 .journey-step small {
   display: block;
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: var(--ink-secondary);
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
-.journey-strip__foot {
-  margin-top: 16px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
+.journey-foot {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  font-size: 12.5px;
+  gap: 12px;
+  font-size: 13px;
   color: var(--ink-muted);
 }
 
 .journey-pause-btn {
-  background: transparent;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-pill);
-  padding: 6px 14px;
   min-height: 40px;
-  font-size: 12.5px;
-  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--white);
   color: var(--navy);
+  font-size: 12.5px;
+  font-weight: 600;
   cursor: pointer;
 }
-.journey-pause-btn:hover { background: var(--navy-soft); }
-
-/* ==========================================================================
-   5. SEKCJE, PORTAL FLOTY I JASNY PRAWY PANEL (RABATY + PORT PIĘKNA GÓRA)
-   ========================================================================== */
-.section {
-  position: relative;
-  padding-block: clamp(42px, 5vw, 68px);
+.journey-pause-btn:hover {
+  background: var(--navy-soft);
 }
 
-.section--cream {
-  background: var(--cream);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+/* ==========================================================================
+   6. REDAKCYJNA SEKCJA O ARMATORZE (WIBE DZIKI HARSZ: ODDECH I SPOKÓJ)
+   ========================================================================== */
+.section {
+  padding-block: clamp(56px, 6.5vw, 92px);
+}
+
+.section--white {
+  background: var(--white);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.section--sand {
+  background: var(--sand);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.editorial-split {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(28px, 6vw, 90px);
+  align-items: start;
+}
+
+.editorial-split h2 {
+  margin: 14px 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--navy);
+}
+
+.editorial-split h2 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--brass-deep);
+}
+
+.editorial-copy {
+  padding-top: 12px;
+}
+
+.editorial-copy__lead {
+  margin: 0 0 16px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--navy);
+  font-weight: 500;
+}
+
+.editorial-copy p {
+  margin: 0 0 22px;
+  color: var(--ink-secondary);
+  max-width: 52ch;
 }
 
 .section-header {
@@ -856,190 +877,95 @@ html[data-theme="dark"] .journey-step.is-active .journey-step__num {
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 26px;
-}
-
-.section-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--brass-deep);
-  margin-bottom: 6px;
+  gap: 16px 28px;
+  margin-bottom: 30px;
 }
 
 .section-header h2 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.6rem, 2.9vw, 2.3rem);
-  line-height: 1.15;
+  margin: 10px 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
   color: var(--navy);
 }
 
 .section-header p {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   color: var(--ink-secondary);
-  max-width: 62ch;
+  max-width: 58ch;
 }
 
-.portal-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px;
-  gap: 28px;
-  align-items: start;
-}
-
-.panel-card {
-  position: relative;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: clamp(18px, 2.4vw, 26px);
-  box-shadow: var(--shadow-sm);
-}
-
-/* Wyróżniona galeria główna floty */
-.featured-stage {
-  position: relative;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  aspect-ratio: 16 / 9;
-  background: #dcebf4;
-  margin-bottom: 12px;
-}
-
-.featured-stage img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.featured-stage__overlay {
-  position: absolute;
-  inset: auto 0 0 0;
-  padding: 20px;
-  background: linear-gradient(180deg, transparent 0%, rgba(0, 38, 56, 0.8) 100%);
-  color: #ffffff;
+/* ==========================================================================
+   7. FLOTA 2026 — PRZESTRONNA 3-KOLUMNOWA GALERIA 9 JACHTÓW
+   ========================================================================== */
+.fleet-toolbar {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 12px 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 18px;
 }
 
-.featured-stage__title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.2rem, 2vw, 1.55rem);
-  font-weight: 700;
-}
-
-.featured-stage__meta {
-  font-size: 13px;
-  color: #e6f2fa;
-  margin-top: 3px;
-}
-
-.featured-thumbs {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.thumb-btn {
-  padding: 0;
-  border: 2px solid var(--border);
-  border-radius: 10px;
-  overflow: hidden;
-  background: var(--surface-alt);
-  cursor: pointer;
-  text-align: left;
-  transition: border-color 150ms ease-out, transform 140ms ease-out;
-}
-.thumb-btn:hover { transform: translateY(-2px); border-color: var(--navy-mid); }
-.thumb-btn[aria-current="true"] { border-color: var(--brass); box-shadow: 0 0 0 2px var(--brass-soft); }
-
-.thumb-btn img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
-
-.thumb-btn__label {
-  display: block;
-  padding: 6px 8px 2px;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--navy);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.thumb-btn__price {
-  display: block;
-  padding: 0 8px 6px;
-  font-size: 11px;
-  color: var(--ink-muted);
-}
-
-/* Filtry floty i siatka 9 jachtów */
-.filter-chips {
+.filter-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 22px 0 16px;
+  gap: 4px 24px;
 }
 
-.chip {
-  min-height: 40px;
-  padding: 7px 15px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
-  color: var(--ink-secondary);
-  font-size: 13px;
-  font-weight: 700;
+.filter-tab {
+  position: relative;
+  min-height: 46px;
+  padding: 10px 2px;
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-muted);
   cursor: pointer;
-  transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
+  transition: color 150ms ease-out;
 }
-.chip:hover { border-color: var(--navy-mid); color: var(--navy); }
-.chip[aria-pressed="true"] {
-  background: #003349;
-  border-color: #003349;
-  color: #ffffff;
-}
-html[data-theme="dark"] .chip[aria-pressed="true"] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #08202e;
+.filter-tab:hover { color: var(--navy); }
+.filter-tab[aria-pressed="true"] { color: var(--navy); }
+.filter-tab[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2.5px;
+  background: var(--brass);
 }
 
 .fleet-status {
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 13.5px;
+  font-weight: 500;
   color: var(--ink-muted);
-  margin-bottom: 14px;
+  margin-bottom: 24px;
 }
 
 .fleet-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 24px;
 }
 
 .yacht-card {
   display: flex;
   flex-direction: column;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--white);
+  border: 1px solid var(--line);
   border-radius: var(--radius-md);
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
-  transition: transform 180ms ease-out, box-shadow 180ms ease-out, border-color 180ms ease-out;
+  box-shadow: var(--shadow-xs);
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out, border-color 200ms ease-out;
 }
+
 .yacht-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   border-color: var(--brass);
   box-shadow: var(--shadow-md);
 }
@@ -1047,283 +973,347 @@ html[data-theme="dark"] .chip[aria-pressed="true"] {
 .yacht-card__media {
   position: relative;
   aspect-ratio: 16 / 10;
-  background: #dcebf4;
+  background: var(--sky);
   overflow: hidden;
+  border: 0;
+  padding: 0;
+  width: 100%;
+  cursor: pointer;
+  text-align: left;
 }
 
 .yacht-card__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 280ms ease-out;
+  transition: transform 500ms ease-out, opacity 420ms ease-out;
 }
-.yacht-card:hover .yacht-card__media img { transform: scale(1.03); }
+
+.yacht-card__media .yacht-card__img-alt {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.yacht-card:hover .yacht-card__media img {
+  transform: scale(1.04);
+}
+.yacht-card:hover .yacht-card__media .yacht-card__img-alt {
+  opacity: 1;
+}
 
 .yacht-card__badge {
   position: absolute;
-  top: 10px;
-  left: 10px;
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  background: rgba(248, 247, 242, 0.94);
-  color: #003349;
-  border: 1px solid rgba(0, 51, 73, 0.14);
-  font-size: 11px;
-  font-weight: 800;
-}
-
-.yacht-card__price-tag {
-  position: absolute;
-  bottom: 10px;
-  right: 10px;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
   padding: 5px 11px;
-  border-radius: 8px;
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-size: 13px;
-  font-weight: 800;
-  box-shadow: 0 4px 12px rgba(0, 35, 52, 0.24);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  box-shadow: 0 2px 8px rgba(11, 46, 66, 0.14);
 }
 
 .yacht-card__body {
-  padding: 16px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   flex: 1;
-  gap: 10px;
+  gap: 12px;
 }
 
-.yacht-card__head {
+.yacht-card__meta-top {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--brass-deep);
 }
 
 .yacht-card__title {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 19px;
-  font-weight: 700;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.15;
   color: var(--navy);
 }
 
-.yacht-card__year {
-  font-size: 12px;
-  font-weight: 700;
+.yacht-card__title button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.yacht-card__title button:hover {
   color: var(--brass-deep);
 }
 
 .yacht-specs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
-  padding: 9px 10px;
+  gap: 8px;
+  padding: 10px 12px;
   border-radius: 10px;
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  font-size: 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
 }
 
-.yacht-specs div { display: flex; flex-direction: column; }
-.yacht-specs span { font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted); }
-.yacht-specs strong { color: var(--navy); font-size: 13px; }
+.yacht-specs div {
+  display: flex;
+  flex-direction: column;
+}
+.yacht-specs span {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+.yacht-specs strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+}
 
 .yacht-card__desc {
   margin: 0;
   font-size: 13.5px;
+  line-height: 1.58;
   color: var(--ink-secondary);
-  line-height: 1.5;
 }
 
-.yacht-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.yacht-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 .tag {
-  padding: 3px 9px;
+  padding: 4px 10px;
   border-radius: 6px;
-  background: var(--surface-sky);
-  border: 1px solid color-mix(in srgb, var(--navy-mid) 22%, transparent);
+  background: var(--sky);
+  border: 1px solid var(--sky-border);
   color: var(--navy-mid);
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.yacht-card__foot {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.yacht-card__price-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.yacht-card__price {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.yacht-card__price small {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-muted);
 }
 
 .yacht-card__actions {
-  margin-top: auto;
-  padding-top: 8px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
 
-/* Prawy panel: jasne żeglarskie kafle (bez ciężkiego ciemnego bloku!) */
-.rail-sticky {
-  position: sticky;
-  top: 96px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.rail-title {
-  margin: 0 0 6px;
-  font-family: var(--font-display);
-  font-size: 19px;
-  font-weight: 700;
-  color: var(--navy);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.rail-sub {
-  margin: 0 0 14px;
-  font-size: 13px;
-  color: var(--ink-muted);
-}
-
-.discount-meter {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 15px 18px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--brass-soft) 0%, var(--surface-sky) 100%);
-  border: 1.5px solid color-mix(in srgb, var(--brass) 55%, var(--border));
-  color: var(--navy);
-  margin-bottom: 14px;
-}
-
-.discount-meter__watermark {
-  position: absolute;
-  right: -14px;
-  bottom: -18px;
-  width: 78px;
-  height: 78px;
-  color: var(--brass);
-  opacity: 0.18;
-  pointer-events: none;
-}
-
-.discount-meter__val {
-  font-family: var(--font-display);
-  font-size: 34px;
-  font-weight: 700;
-  color: var(--brass-deep);
-  line-height: 1;
-}
-
-.discount-check {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--surface-alt);
-  margin-bottom: 8px;
-  cursor: pointer;
-  transition: border-color 150ms ease-out;
-}
-.discount-check:hover { border-color: var(--brass); }
-.discount-check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
-.discount-check strong { display: block; font-size: 13.5px; color: var(--navy); }
-.discount-check small { font-size: 12px; color: var(--ink-muted); }
-
-.port-photo {
-  border-radius: 12px;
-  overflow: hidden;
-  aspect-ratio: 16 / 10;
-  margin-bottom: 14px;
-}
-.port-photo img { width: 100%; height: 100%; object-fit: cover; }
-
-.port-list {
-  list-style: none;
-  margin: 0 0 16px;
-  padding: 0;
-  display: grid;
-  gap: 8px;
-  font-size: 13.5px;
-  color: var(--ink-secondary);
-}
-.port-list li { display: flex; align-items: flex-start; gap: 8px; }
-.port-list svg { color: var(--teal); flex-shrink: 0; margin-top: 2px; }
-
 /* ==========================================================================
-   6. CENNIK 2026 + JASNY DZIENNIK POKŁADOWY KALKULATORA
+   8. KALKULATOR + RABATY DO 15% + TABELA CENNIKA 2026 (CZYSTA BIEL NA PIASKU)
    ========================================================================== */
 .calc-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   gap: 24px;
-  margin-bottom: 28px;
+  margin-bottom: 32px;
+  align-items: stretch;
+}
+
+.card-white {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 2.8vw, 30px);
+  box-shadow: var(--shadow-xs);
 }
 
 .calc-inputs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
+  margin-bottom: 18px;
 }
 
-/* Jasna karta wyceny w stylu dziennika kapitańskiego (biało-kremowa + mosiężna rama + znak wodny steru) */
+.discounts-box {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.discounts-box__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.discounts-box__head strong {
+  font-size: 14px;
+  color: var(--navy);
+}
+
+.discount-pill {
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--brass-soft);
+  border: 1px solid rgba(194, 125, 44, 0.4);
+  color: var(--brass-deep);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.discounts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.discount-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  cursor: pointer;
+  transition: border-color 150ms ease-out, background-color 150ms ease-out;
+}
+.discount-check:hover {
+  border-color: var(--brass);
+  background: var(--brass-soft);
+}
+.discount-check input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--brass);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.discount-check strong {
+  display: block;
+  font-size: 13px;
+  color: var(--navy);
+  line-height: 1.3;
+}
+.discount-check small {
+  display: block;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+/* Karta podsumowania wyceny — 100% czysta biel + mosiężna belka, ZERO znaków wodnych na tekście! */
 .calc-summary {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(155deg, var(--surface) 0%, var(--surface-sky) 100%);
-  color: var(--ink);
-  border: 1.5px solid color-mix(in srgb, var(--brass) 60%, var(--border));
+  background: var(--white);
+  border: 1px solid var(--line);
   border-top: 4px solid var(--brass);
   border-radius: var(--radius-lg);
-  padding: 24px;
+  padding: clamp(22px, 2.8vw, 30px);
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  box-shadow: var(--shadow-md);
+  gap: 12px;
 }
 
-.calc-summary__watermark {
-  position: absolute;
-  right: -28px;
-  top: -26px;
-  width: 148px;
-  height: 148px;
-  color: var(--brass);
-  opacity: 0.11;
-  pointer-events: none;
+.calc-summary__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .calc-summary__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--brass-deep);
-  font-weight: 800;
+}
+
+.calc-summary__label svg {
+  width: 20px;
+  height: 20px;
+  color: var(--brass);
+  flex-shrink: 0;
 }
 
 .calc-summary__total {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 3.2vw, 2.65rem);
-  font-weight: 700;
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 3.4vw, 2.85rem);
+  font-weight: 600;
+  line-height: 1.05;
   color: var(--navy);
-  line-height: 1.08;
 }
 
-.calc-rows {
-  list-style: none;
-  margin: 4px 0;
-  padding: 12px 0;
-  border-top: 1px dashed var(--border-strong);
-  border-bottom: 1px dashed var(--border-strong);
-  display: grid;
-  gap: 7px;
+.calc-summary__sub {
   font-size: 13.5px;
   color: var(--ink-secondary);
 }
 
-.calc-rows li { display: flex; justify-content: space-between; gap: 12px; }
-.calc-rows strong { color: var(--navy); }
+.calc-rows {
+  list-style: none;
+  margin: 6px 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
+.calc-rows li {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.calc-rows strong {
+  color: var(--navy);
+  font-weight: 700;
+  white-space: nowrap;
+}
 
 .table-swipe-hint {
   display: none;
@@ -1337,9 +1327,9 @@ html[data-theme="dark"] .chip[aria-pressed="true"] {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--line);
+  background: var(--white);
+  box-shadow: var(--shadow-xs);
 }
 
 .price-table {
@@ -1351,17 +1341,16 @@ html[data-theme="dark"] .chip[aria-pressed="true"] {
 
 .price-table th,
 .price-table td {
-  padding: 12px 12px;
+  padding: 13px 12px;
   text-align: center;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--line);
 }
 
-/* Jasny morski nagłówek tabeli zamiast ciężkiej czarnej belki */
 .price-table thead th {
-  background: var(--surface-sky);
+  background: var(--sky);
   color: var(--navy);
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   border-bottom: 2px solid var(--brass);
   white-space: nowrap;
 }
@@ -1369,190 +1358,261 @@ html[data-theme="dark"] .chip[aria-pressed="true"] {
 .price-table th:first-child,
 .price-table td:first-child {
   text-align: left;
-  padding-left: 16px;
+  padding-left: 18px;
   font-weight: 700;
   position: sticky;
   left: 0;
   z-index: 1;
-  background: var(--surface);
+  background: var(--white);
   color: var(--navy);
-  box-shadow: 4px 0 10px -6px rgba(0, 51, 73, 0.22);
+  box-shadow: 4px 0 10px -6px rgba(11, 46, 66, 0.2);
+}
+
+.price-table thead th:first-child {
+  background: var(--sky);
 }
 
 .price-table td:first-child .js-open-yacht {
+  border: 0;
+  background: transparent;
   min-height: 40px;
   padding: 4px 0;
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0 5px;
+  gap: 0 6px;
   text-align: left;
+  cursor: pointer;
+}
+.price-table td:first-child .js-open-yacht:hover {
+  color: var(--brass-deep);
 }
 
-.price-table thead th:first-child {
-  background: var(--surface-sky);
-  color: var(--navy);
+.price-table tbody tr:hover td {
+  background: var(--paper);
 }
 
-.price-table tbody tr:hover td { background: var(--surface-alt); }
 .price-table .is-col-active {
-  background: var(--accent-soft) !important;
-  font-weight: 800;
+  background: var(--brass-soft) !important;
+  font-weight: 700;
   color: var(--navy);
 }
 
 .table-notes {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 18px;
+  gap: 16px;
+  margin-top: 20px;
 }
 
 .note-box {
-  padding: 14px 16px;
+  padding: 18px 20px;
   border-radius: var(--radius-md);
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--white);
+  border: 1px solid var(--line);
   font-size: 13.5px;
   color: var(--ink-secondary);
 }
-.note-box strong { display: block; color: var(--navy); margin-bottom: 4px; }
+
+.note-box strong {
+  display: block;
+  font-size: 14.5px;
+  color: var(--navy);
+  margin-bottom: 5px;
+}
 
 /* ==========================================================================
-   7. BANER TEKOWEGO KOKPITU Z KOŁEM STEROWYM + TRASY + DLACZEGO LIK CZARTER
+   9. PORT PIĘKNA GÓRA + KOKPIT Z KOŁEM STEROWYM + PLANER TRAS
    ========================================================================== */
-.helm-feature {
+.port-showcase {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(24px, 4vw, 48px);
   align-items: center;
-  gap: 28px;
-  margin-bottom: 30px;
-  padding: clamp(20px, 3vw, 32px);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
+  margin-bottom: 48px;
 }
 
-.helm-feature__media {
+.port-photos {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 14px;
+}
+
+.port-photo-frame {
   border-radius: var(--radius-md);
   overflow: hidden;
-  aspect-ratio: 16 / 9;
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
+  background: var(--sky);
+  aspect-ratio: 4 / 3;
 }
-.helm-feature__media img { width: 100%; height: 100%; object-fit: cover; }
 
-.helm-feature h3 {
-  margin: 6px 0 12px;
-  font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.3vw, 1.85rem);
-  line-height: 1.2;
+.port-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.port-facts {
+  list-style: none;
+  margin: 18px 0 24px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+}
+
+.port-facts li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.port-facts svg {
+  width: 18px;
+  height: 18px;
+  color: var(--brass);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.route-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.route-chip {
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--white);
+  color: var(--ink-secondary);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
+}
+.route-chip:hover {
+  border-color: var(--navy-mid);
   color: var(--navy);
 }
-
-.helm-feature p {
-  margin: 0 0 16px;
-  color: var(--ink-secondary);
-  max-width: 54ch;
+.route-chip[aria-pressed="true"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
 }
-
-.route-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
 
 .route-stops {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 18px;
+  gap: 16px;
+  margin-top: 20px;
 }
 
 .stop-card {
-  padding: 16px;
+  padding: 18px;
   border-radius: var(--radius-md);
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
+  background: var(--paper);
+  border: 1px solid var(--line);
 }
 
 .stop-card__day {
   display: inline-block;
   padding: 3px 10px;
   border-radius: var(--radius-pill);
-  background: var(--surface);
+  background: var(--white);
   border: 1px solid var(--brass);
   color: var(--brass-deep);
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   margin-bottom: 8px;
 }
 
-.stop-card h3 { margin: 0 0 6px; font-size: 15px; color: var(--navy); }
-.stop-card p { margin: 0; font-size: 13px; color: var(--ink-secondary); }
-
-.benefits-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.benefit-card {
-  padding: 22px;
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
-}
-
-.benefit-card__icon {
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
-  background: var(--brass-soft);
-  border: 1px solid color-mix(in srgb, var(--brass) 45%, transparent);
+.stop-card h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 500;
   color: var(--navy);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 12px;
 }
 
-.benefit-card h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: 18px; color: var(--navy); }
-.benefit-card p { margin: 0; font-size: 14px; color: var(--ink-secondary); }
+.stop-card p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
 
 /* ==========================================================================
-   8. FAQ (<details>) + FORMULARZ + NATYWNY <dialog>
+   10. FAQ (<details>) — REDAKCYJNY UKŁAD 2-KOLUMNOWY (DZIKI HARSZ)
    ========================================================================== */
-.faq-list { display: grid; gap: 10px; max-width: 920px; }
-
-.faq-item {
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  overflow: hidden;
+.faq-layout {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: clamp(28px, 6vw, 84px);
+  align-items: start;
 }
 
-.faq-item summary {
+.faq-side h2 {
+  margin: 12px 0 14px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--navy);
+}
+
+.faq-side p {
+  margin: 0 0 22px;
+  color: var(--ink-secondary);
+}
+
+.faq-list details {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.faq-list details:first-child {
+  border-top: 1px solid var(--line-strong);
+}
+
+.faq-list summary {
   list-style: none;
-  padding: 16px 20px;
-  font-size: 15.5px;
-  font-weight: 700;
+  padding: 20px 0;
+  font-size: 16px;
+  font-weight: 600;
   color: var(--navy);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 16px;
 }
-.faq-item summary::-webkit-details-marker { display: none; }
-.faq-item summary::after {
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after {
   content: "+";
-  font-size: 22px;
-  font-weight: 400;
+  font-size: 24px;
+  font-weight: 300;
   color: var(--brass-deep);
   flex-shrink: 0;
   transition: transform 180ms ease-out;
 }
-.faq-item[open] summary::after { transform: rotate(45deg); }
-.faq-item__body { padding: 0 20px 18px; font-size: 14.5px; color: var(--ink-secondary); max-width: 72ch; }
+.faq-list details[open] summary::after {
+  transform: rotate(45deg);
+}
 
+.faq-item__body {
+  padding: 0 24px 22px 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+  max-width: 66ch;
+}
+
+/* ==========================================================================
+   11. FORMULARZ REZERWACJI + KONTAKT Z ARMATOREM
+   ========================================================================== */
 .contact-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
@@ -1560,54 +1620,101 @@ html[data-theme="dark"] .chip[aria-pressed="true"] {
   align-items: start;
 }
 
-.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.form-full { grid-column: 1 / -1; }
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
 
-.form-consent { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--ink-secondary); }
-.form-consent input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent); flex-shrink: 0; }
+.form-full {
+  grid-column: 1 / -1;
+}
+
+.form-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+.form-consent input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--brass);
+  flex-shrink: 0;
+}
 
 .form-feedback {
-  padding: 14px 16px;
-  border-radius: 10px;
-  background: var(--surface-sky);
-  border: 1px solid var(--teal);
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 600;
   display: none;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--sky);
+  border: 1px solid var(--sky-border);
+  color: var(--navy);
+  font-size: 14px;
 }
 .form-feedback.is-visible { display: block; }
 
-.contact-card-list { display: grid; gap: 12px; margin-top: 16px; }
+.contact-rows {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
 .contact-row {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 12px 14px;
+  gap: 14px;
+  padding: 14px 16px;
   border-radius: 12px;
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  font-size: 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font-size: 14.5px;
 }
-.contact-row strong { display: block; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); }
 
-/* Natywny <dialog> (Modern Web Guidance) */
+.contact-row svg {
+  width: 20px;
+  height: 20px;
+  color: var(--brass);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.contact-row strong {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+
+/* ==========================================================================
+   12. NATYWNY <dialog closedby="any"> — ZERO PRZYCINANIA NA TELEFONIE
+   ========================================================================== */
 dialog.yacht-dialog {
-  width: min(820px, calc(100vw - 24px));
+  width: min(860px, calc(100vw - 24px));
   max-width: 100%;
-  max-height: min(90dvh, 840px);
+  max-height: min(92dvh, 860px);
   padding: 0;
   overflow-x: hidden;
   overflow-y: auto;
-  border: 1.5px solid var(--brass);
+  border: 1px solid var(--line-strong);
+  border-top: 4px solid var(--brass);
   border-radius: var(--radius-lg);
-  background: var(--surface);
+  background: var(--white);
   color: var(--ink);
-  box-shadow: var(--shadow-lg);
+  box-shadow: 0 24px 70px rgba(11, 46, 66, 0.25);
 }
-dialog.yacht-dialog:modal { overscroll-behavior: contain; }
+
+dialog.yacht-dialog:modal {
+  overscroll-behavior: contain;
+}
+
 dialog.yacht-dialog::backdrop {
-  background: rgba(0, 32, 48, 0.62);
+  background: rgba(11, 46, 66, 0.54);
   backdrop-filter: blur(4px);
   overflow: hidden;
   overscroll-behavior: contain;
@@ -1616,57 +1723,142 @@ dialog.yacht-dialog::backdrop {
 .dialog-header {
   position: sticky;
   top: 0;
-  z-index: 3;
+  z-index: 5;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 20px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  padding: 16px 22px;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
 }
-.dialog-header h1 { margin: 0; font-family: var(--font-display); font-size: clamp(1.15rem, 2.2vw, 1.55rem); color: var(--navy); min-width: 0; }
+
+.dialog-header h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+  font-weight: 500;
+  color: var(--navy);
+  min-width: 0;
+}
+
 .dialog-body {
-  padding: 18px 20px 24px;
+  padding: 20px 22px 26px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
+  gap: 20px;
 }
-.dialog-body > * { min-width: 0; }
-.dialog-gallery { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; }
-.dialog-gallery__main { width: 100%; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; background: #dcebf4; }
-.dialog-gallery__main img { width: 100%; height: 100%; object-fit: cover; }
-.dialog-gallery__thumbs { display: flex; flex-wrap: wrap; gap: 8px; }
-.dialog-gallery__thumbs button { padding: 0; width: 92px; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; border: 2px solid var(--border); cursor: pointer; }
-.dialog-gallery__thumbs button.is-active { border-color: var(--brass); }
-.dialog-gallery__thumbs img { width: 100%; height: 100%; object-fit: cover; }
-.dialog-specs-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-.dialog-spec { padding: 10px 12px; border-radius: 10px; background: var(--surface-alt); border: 1px solid var(--border); }
-.dialog-spec span { display: block; font-size: 11px; color: var(--ink-muted); text-transform: uppercase; }
-.dialog-spec strong { font-size: 14px; color: var(--navy); }
-.equip-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; font-size: 14px; color: var(--ink-secondary); }
-.equip-list li::before { content: "✓ "; color: var(--teal); font-weight: 800; }
+
+.dialog-body > * {
+  min-width: 0;
+}
+
+.dialog-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.dialog-gallery__main {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--sky);
+}
+
+.dialog-gallery__main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dialog-gallery__thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dialog-gallery__thumbs button {
+  padding: 0;
+  width: 96px;
+  aspect-ratio: 16 / 10;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid var(--line);
+  cursor: pointer;
+}
+
+.dialog-gallery__thumbs button.is-active {
+  border-color: var(--brass);
+}
+
+.dialog-gallery__thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dialog-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dialog-spec {
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.dialog-spec span {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.dialog-spec strong {
+  font-size: 14px;
+  color: var(--navy);
+}
+
+.equip-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
+.equip-list li::before {
+  content: "✓ ";
+  color: var(--brass-deep);
+  font-weight: 700;
+}
 
 /* ==========================================================================
-   9. STOPKA MORSKA (jak w Dziki Harsz #062b3c z jasnym znakiem LIK)
+   13. STOPKA MORSKA
    ========================================================================== */
 .site-footer {
-  position: relative;
-  overflow: hidden;
-  background: #062b3c;
-  color: #d8e7ee;
-  padding: 50px 0 28px;
+  background: var(--navy);
+  color: #dbe8ef;
+  padding: 56px 0 30px;
   border-top: 3px solid var(--brass);
 }
 
-.footer-helm-watermark {
-  position: absolute;
-  right: -60px;
-  bottom: -70px;
-  width: 280px;
-  height: 280px;
-  color: rgba(240, 202, 150, 0.08);
-  pointer-events: none;
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+  gap: 32px;
+  padding-bottom: 34px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .footer-brand-box {
@@ -1675,49 +1867,385 @@ dialog.yacht-dialog::backdrop {
   gap: 10px;
   padding: 8px 14px;
   border-radius: 10px;
-  background: #f8f7f2;
-  color: #003349;
-  margin-bottom: 14px;
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: 1.35fr 1fr 1fr 1.1fr;
-  gap: 28px;
-  padding-bottom: 30px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--white);
+  color: var(--navy);
+  margin-bottom: 16px;
 }
 
 .footer-grid h3 {
-  margin: 0 0 12px;
-  font-size: 13px;
+  margin: 0 0 14px;
+  font-size: 12px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   color: #f0ca96;
 }
 
-.footer-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: 14px; }
-.footer-links a:hover { color: #ffffff; text-decoration: underline; }
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.footer-links a:hover {
+  color: var(--white);
+  text-decoration: underline;
+}
 
 .footer-bottom {
-  padding-top: 20px;
+  padding-top: 22px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   font-size: 12.5px;
-  color: #a3c2d0;
+  color: #a6c2d1;
 }
 
 /* ==========================================================================
-   10. RESPONSYWNOŚĆ (1024 / 768 / 640 / 390 / 320 px — ZERO OVERFLOW)
+   14. PODSTRONY WIELOSTRONOWE: PAGE HERO, KARTA JACHTU, FILARY, PROMOCJE
+   ========================================================================== */
+.page-hero {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding-block: clamp(32px, 4.5vw, 56px);
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-bottom: 16px;
+}
+
+.breadcrumbs a:hover {
+  color: var(--navy);
+  text-decoration: underline;
+}
+
+.breadcrumbs span[aria-current="page"] {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.page-hero__grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 32px;
+}
+
+.page-hero h1 {
+  margin: 10px 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--navy);
+}
+
+.page-hero__lead {
+  margin: 12px 0 0;
+  max-width: 62ch;
+  font-size: 16px;
+  color: var(--ink-secondary);
+}
+
+.page-hero__price {
+  text-align: right;
+}
+@media (max-width: 768px) {
+  .page-hero__price {
+    text-align: left;
+  }
+}
+
+.sort-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  padding-bottom: 6px;
+}
+
+.sort-wrap select {
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--white);
+  color: var(--navy);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+/* Podstrona pojedynczego jachtu (jacht/*.html) */
+.yacht-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: clamp(24px, 4vw, 44px);
+  align-items: start;
+}
+
+.yacht-detail__left {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+
+.yacht-gallery__stage {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--sky);
+  border: 1px solid var(--line);
+}
+
+.yacht-gallery__stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-zoom-btn {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--navy);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+}
+.gallery-zoom-btn:hover {
+  background: var(--white);
+}
+
+.yacht-gallery__thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.yacht-gallery__thumbs button {
+  width: 112px;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid var(--line);
+  background: var(--white);
+  cursor: pointer;
+}
+.yacht-gallery__thumbs button.is-active {
+  border-color: var(--brass);
+}
+.yacht-gallery__thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.yacht-booking-box {
+  position: sticky;
+  top: 96px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--brass);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 2.5vw, 28px);
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: 14px;
+}
+
+.yacht-booking-box__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.yacht-booking-box__amount {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3vw, 2.5rem);
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1;
+}
+
+.yacht-booking-box__checks {
+  display: grid;
+  gap: 8px;
+}
+
+.yacht-booking-box__check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 13px;
+  cursor: pointer;
+}
+.yacht-booking-box__check input {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--brass);
+  flex-shrink: 0;
+}
+
+/* Filary O nas + Baner promocji */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pillar-card {
+  padding: 24px;
+  border-radius: var(--radius-md);
+  background: var(--white);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-xs);
+}
+
+.pillar-card__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--brass-soft);
+  border: 1px solid rgba(194, 125, 44, 0.35);
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.pillar-card h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+.pillar-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
+.promo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.promo-tile {
+  padding: 22px;
+  border-radius: var(--radius-md);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--brass);
+}
+
+.promo-tile__pct {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--brass-deep);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.promo-tile h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.promo-tile p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+
+/* Lightbox native <dialog> */
+dialog.lightbox-dialog {
+  width: min(1040px, calc(100vw - 24px));
+  max-height: 92dvh;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  overflow: hidden;
+  box-shadow: 0 24px 70px rgba(11, 46, 66, 0.3);
+}
+dialog.lightbox-dialog:modal { overscroll-behavior: contain; }
+dialog.lightbox-dialog::backdrop {
+  background: rgba(11, 46, 66, 0.72);
+  backdrop-filter: blur(4px);
+}
+.lightbox-body {
+  padding: 16px;
+  background: var(--paper);
+}
+.lightbox-body img {
+  width: 100%;
+  max-height: 74dvh;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+@media (max-width: 1024px) {
+  .yacht-detail { grid-template-columns: 1fr; }
+  .yacht-booking-box { position: static; }
+  .pillars-grid, .promo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+  .pillars-grid, .promo-grid { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   15. RESPONSYWNOŚĆ — MOBILKA DOPRACOWANA DO 320 PX (ZERO NACHODZEŃ!)
    ========================================================================== */
 @media (max-width: 1120px) {
-  .portal-grid { grid-template-columns: 1fr; }
-  .rail-sticky { position: static; }
-  .calc-grid, .contact-grid, .helm-feature { grid-template-columns: 1fr; }
+  .fleet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .calc-grid,
+  .port-showcase,
+  .contact-grid,
+  .editorial-split,
+  .faq-layout { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .header-phone { display: none; }
 }
 
 @media (max-width: 960px) {
@@ -1726,112 +2254,142 @@ dialog.yacht-dialog::backdrop {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 2px;
+    gap: 0;
     position: absolute;
     left: 0;
     right: 0;
     top: 100%;
-    padding: 10px 16px 18px;
-    background: var(--surface);
-    border-bottom: 1.5px solid var(--brass);
-    box-shadow: var(--shadow-lg);
+    padding: 8px var(--gutter) 20px;
+    background: var(--white);
+    border-bottom: 2px solid var(--brass);
+    box-shadow: var(--shadow-md);
   }
-  .main-nav.is-open a:not(.btn) {
-    border-bottom: 1px solid var(--border);
-    border-radius: 0;
+  .main-nav.is-open a {
+    border-bottom: 1px solid var(--line);
+    padding-block: 12px;
+  }
+  .main-nav.is-open a::after { display: none; }
+  .main-nav.is-open .main-nav__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    color: var(--navy);
   }
   .main-nav.is-open a.main-nav__cta {
     display: inline-flex;
-    margin-top: 12px;
+    margin-top: 14px;
     width: 100%;
-    color: var(--accent-ink);
-    background: var(--accent);
+    color: var(--white);
+    background: var(--brass);
     border-bottom: 0;
     border-radius: var(--radius-pill);
   }
-  .main-nav.is-open a.main-nav__cta:hover {
-    background: var(--accent-hover);
-    color: var(--accent-ink);
-  }
-  .mobile-menu-btn { display: inline-flex; }
+  .mobile-menu-btn,
+  .mobile-call-btn { display: inline-flex; }
+  .header-actions .btn--primary { display: none; }
   .table-swipe-hint { display: block; }
   .finder-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .journey-steps, .route-stops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .journey-steps,
+  .route-stops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .discounts-grid { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 680px) {
-  .topbar__left,
-  .topbar__email { display: none; }
-  .topbar__inner {
-    min-height: 44px;
-    padding-block: 4px;
-    justify-content: space-between;
-  }
-  .topbar__right {
-    width: 100%;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .site-header__inner { min-height: 68px; padding-block: 6px; }
-  .brand__emblem { width: 48px; height: 48px; }
-  .brand__logo { width: 38px; height: 36px; }
+/* Mobilny Hero: zdjęcie i koło sterowe u góry w 100% czyste, tekst pod spodem — ZERO nachodzeń! */
+@media (max-width: 768px) {
+  .site-header__inner { min-height: 64px; }
+  .brand__logo { width: 40px; height: 38px; }
+  .brand__divider { height: 24px; }
   .brand__name { font-size: 18px; }
-  .mobile-call-btn { display: inline-flex; }
-  .finder-bar, .fleet-grid, .table-notes, .benefits-grid, .route-stops, .calc-inputs, .form-grid, .footer-grid, .equip-list {
-    grid-template-columns: 1fr;
-  }
-  .featured-thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .dialog-specs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .dialog-header { padding: 12px 16px; }
-  .dialog-body { padding: 14px 16px 20px; gap: 14px; }
-  .dialog-gallery__main { aspect-ratio: 16 / 10; }
-  .header-actions .btn--primary { display: none; }
-  .hero__scrim {
-    background:
-      linear-gradient(180deg, rgba(0, 40, 62, 0.72) 0%, rgba(0, 51, 73, 0.64) 68%, var(--bg) 100%);
-  }
-  .hero__helm-watermark { width: 190px; height: 190px; right: -42px; color: rgba(255, 248, 224, 0.2); }
-}
+  .brand__sub { font-size: 10px; }
 
-@media (max-width: 540px) {
-  .featured-stage {
-    aspect-ratio: auto;
+  .hero__stage {
+    min-height: 0;
     display: flex;
     flex-direction: column;
   }
-  .featured-stage img {
+  .hero__media {
+    position: relative;
+    width: 100%;
     aspect-ratio: 16 / 10;
-    height: auto;
   }
-  .featured-stage__overlay {
-    position: static;
-    background: #003349;
-    padding: 14px 16px;
+  .hero__img {
+    object-position: 78% 55%;
   }
-  .featured-stage__overlay .btn { width: 100%; }
+  .hero__wash {
+    background: linear-gradient(0deg, var(--paper) 0%, rgba(250, 248, 243, 0) 22%);
+  }
+  .hero__inner {
+    width: 100%;
+    padding-block: 20px 26px;
+  }
+  .hero__copy {
+    max-width: 100%;
+  }
+  .hero h1 {
+    font-size: clamp(1.95rem, 8vw, 2.5rem);
+  }
+  .hero__actions .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 680px) {
+  .finder-bar,
+  .fleet-grid,
+  .table-notes,
+  .route-stops,
+  .calc-inputs,
+  .form-grid,
+  .footer-grid,
+  .equip-list,
+  .port-photos {
+    grid-template-columns: 1fr;
+  }
+  .dialog-specs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dialog-header {
+    padding: 13px 16px;
+  }
+  .dialog-body {
+    padding: 16px 16px 22px;
+    gap: 16px;
+  }
+  .dialog-gallery__main {
+    aspect-ratio: 16 / 10;
+  }
+  .trust-strip {
+    justify-content: flex-start;
+    gap: 10px 18px;
+    font-size: 13px;
+  }
 }
 
 @media (max-width: 480px) {
-  .journey-steps { grid-template-columns: 1fr; gap: 16px; }
-  .journey-strip { padding: 18px 16px 16px; }
-  .finder-bar { padding: 16px; }
-  .yacht-card__actions { grid-template-columns: 1fr; }
-  .featured-thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .topbar__inner { font-size: 12.5px; }
-  .hero__content { padding-block: 30px 58px; }
-  .hero h1 { font-size: clamp(1.85rem, 8.2vw, 2.3rem); }
+  .journey-steps {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .yacht-card__actions {
+    grid-template-columns: 1fr;
+  }
+  .finder-bar {
+    padding: 16px;
+  }
+  .filter-tabs {
+    gap: 2px 16px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .brand__wheel,
-  .hero__helm-watermark { animation: none; }
+  .btn,
   .yacht-card,
   .yacht-card__media img,
-  .thumb-btn,
-  .btn,
-  .journey-step__icon,
+  .journey-step__art,
   .journey-step__line > span,
-  .faq-item summary::after { transition: none; }
+  .faq-list summary::after {
+    transition: none;
+  }
 }

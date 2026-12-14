@@ -3,140 +3,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
-  <script>
-    try {
-      var s = localStorage.getItem('lik-color-scheme');
-      if (s === 'light' || s === 'dark') {
-        document.documentElement.setAttribute('data-theme', s);
-        document.querySelector('meta[name="color-scheme"]').content = s;
-      }
-    } catch (e) {}
-  </script>
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#faf8f3">
   <title>LIK Czarter — Czarter jachtów Mazury | Port Piękna Góra</title>
-  <meta name="description" content="Czarter jachtów na Mazurach od 1996 r. bezpośrednio od armatora. 9 jachtów: Antila 30, Antila 27, Sedna 26, Phobos 25, Solina 22. Port Piękna Góra.">
-  <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#f8f7f2">
-  <link rel="icon" type="image/webp" href="./assets/logo-lik.webp">
+  <meta name="description" content="Czarter jachtów żaglowych na Mazurach od 1996 r. prosto od armatora. 9 jachtów: Antila 30, Antila 27, Sedna 26, Phobos 25, Solina 22. Piękna Góra k. Giżycka.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon-helm.svg">
   <link rel="canonical" href="https://bohunek5.github.io/likczarter/">
 
-  <!-- Open Graph / Social SEO -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
   <meta property="og:site_name" content="LIK Czarter — Czarter Jachtów Mazury">
-  <meta property="og:title" content="LIK Czarter — Czarter jachtów na Mazurach od 1996 roku">
-  <meta property="og:description" content="9 nowoczesnych jachtów żaglowych bezpośrednio od rodzinnego armatora. Wypłyń z Yacht Port Piękna Góra k. Giżycka. Cennik 2026 i rabaty do 15%.">
+  <meta property="og:title" content="LIK Czarter — Czarter jachtów Mazury | Port Piękna Góra">
+  <meta property="og:description" content="Czarter jachtów żaglowych na Mazurach od 1996 r. prosto od armatora. 9 jachtów: Antila 30, Antila 27, Sedna 26, Phobos 25, Solina 22. Piękna Góra k. Giżycka.">
   <meta property="og:url" content="https://bohunek5.github.io/likczarter/">
-  <meta property="og:image" content="https://bohunek5.github.io/likczarter/assets/hero-sunny-mazury.webp">
+  <meta property="og:image" content="https://bohunek5.github.io/likczarter/assets/hero-sailing-sun.webp">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="stylesheet" href="./styles.css">
-
-  <!-- Strukturalne dane SEO (Schema.org @graph: LocalBusiness, ItemList floty, FAQPage, BreadcrumbList) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "LocalBusiness",
-        "@id": "https://lik-czarter.pl/#business",
-        "name": "LIK Czarter Andrzej Wierzchowski",
-        "alternateName": "LIK Czarter Piękna Góra",
-        "url": "https://lik-czarter.pl/",
-        "logo": "https://lik-czarter.pl/assets/logo-lik.webp",
-        "image": "https://lik-czarter.pl/assets/hero-sunny-mazury.webp",
-        "description": "Rodzinny armator czarterujący jachty żaglowe na Mazurach od 1996 roku. Port bazowy: Yacht Port Piękna Góra koło Giżycka.",
-        "foundingDate": "1996",
-        "telephone": "+48 602 736 953",
-        "email": "biuro@lik-czarter.pl",
-        "taxID": "8451112998",
-        "priceRange": "170 PLN – 880 PLN / doba",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Piękna Góra 4C",
-          "addressLocality": "Giżycko",
-          "postalCode": "11-500",
-          "addressRegion": "warmińsko-mazurskie",
-          "addressCountry": "PL"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": 54.0272,
-          "longitude": 21.7294
-        },
-        "areaServed": "Kraina Wielkich Jezior Mazurskich"
-      },
-      {
-        "@type": "ItemList",
-        "@id": "https://lik-czarter.pl/#flota",
-        "name": "Flota jachtów żaglowych LIK Czarter 2026",
-        "numberOfItems": 9,
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "item": { "@type": "Product", "name": "Czarter jachtu Antila 30 (2023)", "offers": { "@type": "AggregateOffer", "priceCurrency": "PLN", "lowPrice": 650, "highPrice": 880 } } },
-          { "@type": "ListItem", "position": 2, "item": { "@type": "Product", "name": "Czarter jachtu Antila 27 Familii (2022)", "offers": { "@type": "AggregateOffer", "priceCurrency": "PLN", "lowPrice": 400, "highPrice": 600 } } },
-          { "@type": "ListItem", "position": 3, "item": { "@type": "Product", "name": "Czarter jachtu Sedna 26 (2021)", "offers": { "@type": "AggregateOffer", "priceCurrency": "PLN", "lowPrice": 250, "highPrice": 480 } } },
-          { "@type": "ListItem", "position": 4, "item": { "@type": "Product", "name": "Czarter jachtu Aquantic 25T (2023)", "offers": { "@type": "AggregateOffer", "priceCurrency": "PLN", "lowPrice": 230, "highPrice": 460 } } },
-          { "@type": "ListItem", "position": 5, "item": { "@type": "Product", "name": "Czarter jachtu Phobos 25EX (2022)", "offers": { "@type": "AggregateOffer", "priceCurrency": "PLN", "lowPrice": 230, "highPrice": 460 } } },
-          { "@type": "ListItem", "position": 6, "item": { "@type": "Product", "name": "Czarter jachtu Antila 24.4", "offers": { "@type": "AggregateOffer", "priceCurrency": "PLN", "lowPrice": 230, "highPrice": 460 } } },
-          { "@type": "ListItem", "position": 7, "item": { "@type": "Product", "name": "Czarter jachtu Phobos 25", "offers": { "@type": "AggregateOffer", "priceCurrency": "PLN", "lowPrice": 230, "highPrice": 460 } } },
-          { "@type": "ListItem", "position": 8, "item": { "@type": "Product", "name": "Czarter jachtu Phobos 24.5 (2021)", "offers": { "@type": "AggregateOffer", "priceCurrency": "PLN", "lowPrice": 230, "highPrice": 460 } } },
-          { "@type": "ListItem", "position": 9, "item": { "@type": "Product", "name": "Czarter jachtu Solina 22 (2016)", "offers": { "@type": "AggregateOffer", "priceCurrency": "PLN", "lowPrice": 170, "highPrice": 350 } } }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "W jaki sposób zarezerwować jacht w LIK Czarter?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Wybierz jacht i termin w formularzu lub skontaktuj się telefonicznie (+48 602 736 953) albo mailowo (biuro@lik-czarter.pl). Potwierdzeniem rezerwacji jest wpłata 30% zadatku, pozostała kwota płatna w dniu odbioru." }
-          },
-          {
-            "@type": "Question",
-            "name": "Gdzie i w jakich godzinach odbywa się odbiór oraz zdanie jachtu?",
-            "acceptedAnswer": { "@type": "Answer", "text": "W Yacht Port Piękna Góra (Piękna Góra 4C, 11-500 Giżycko). Odbiór jachtu w soboty w godz. 16:00–19:00, zdanie w soboty w godz. 9:00–12:00." }
-          },
-          {
-            "@type": "Question",
-            "name": "Jakie rabaty obowiązują w sezonie 2026?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Łącznie do 15% rabatu: 5% za rezerwację do 31 marca, 5% za czarter 14 dni i więcej oraz 5% dla stałych klientów powyżej 3 sezonów (czarter min. 7 dni)." }
-          },
-          {
-            "@type": "Question",
-            "name": "Ile wynosi kaucja i dodatkowe opłaty?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Kaucja zwrotna wynosi 500 zł, 1000 zł lub 2000 zł zależnie od jachtu. Obowiązkowe sprzątanie: 100 zł; toaleta chemiczna: 30 zł (opcjonalnie). Krótsze czartery: +20% (4 doby), +30% (3 doby), +40% (2 doby)." }
-          }
-        ]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "LIK Czarter Mazury", "item": "https://lik-czarter.pl/" },
-          { "@type": "ListItem", "position": 2, "name": "Flota jachtów", "item": "https://lik-czarter.pl/#flota" },
-          { "@type": "ListItem", "position": 3, "name": "Cennik 2026", "item": "https://lik-czarter.pl/#cennik" }
-        ]
-      }
-    ]
-  }
-  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LocalBusiness","@id":"https://bohunek5.github.io/likczarter/#business","name":"LIK Czarter Andrzej Wierzchowski","alternateName":"LIK Czarter Piękna Góra","url":"https://bohunek5.github.io/likczarter/","logo":"https://bohunek5.github.io/likczarter/assets/logo-lik.webp","image":"https://bohunek5.github.io/likczarter/assets/hero-sailing-sun.webp","description":"Rodzinny armator czarterujący 9 jachtów żaglowych na Mazurach od 1996 roku. Port bazowy: Yacht Port Piękna Góra koło Giżycka.","foundingDate":"1996","telephone":"+48 602 736 953","email":"biuro@lik-czarter.pl","taxID":"8451112998","priceRange":"170 PLN – 880 PLN / doba","address":{"@type":"PostalAddress","streetAddress":"Piękna Góra 4C","addressLocality":"Giżycko","postalCode":"11-500","addressRegion":"warmińsko-mazurskie","addressCountry":"PL"},"geo":{"@type":"GeoCoordinates","latitude":54.0272,"longitude":21.7294},"areaServed":"Kraina Wielkich Jezior Mazurskich"},{"@type":"ItemList","name":"Flota jachtów żaglowych LIK Czarter 2026","numberOfItems":9,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://bohunek5.github.io/likczarter/jacht/antila-30.html","name":"Czarter Antila 30"},{"@type":"ListItem","position":2,"url":"https://bohunek5.github.io/likczarter/jacht/antila-27-familii.html","name":"Czarter Antila 27 Familii"},{"@type":"ListItem","position":3,"url":"https://bohunek5.github.io/likczarter/jacht/sedna-26.html","name":"Czarter Sedna 26"},{"@type":"ListItem","position":4,"url":"https://bohunek5.github.io/likczarter/jacht/aquantic-25t.html","name":"Czarter Aquantic 25T"},{"@type":"ListItem","position":5,"url":"https://bohunek5.github.io/likczarter/jacht/phobos-25ex.html","name":"Czarter Phobos 25EX"},{"@type":"ListItem","position":6,"url":"https://bohunek5.github.io/likczarter/jacht/antila-24-4.html","name":"Czarter Antila 24.4"},{"@type":"ListItem","position":7,"url":"https://bohunek5.github.io/likczarter/jacht/phobos-25.html","name":"Czarter Phobos 25"},{"@type":"ListItem","position":8,"url":"https://bohunek5.github.io/likczarter/jacht/phobos-24-5.html","name":"Czarter Phobos 24.5"},{"@type":"ListItem","position":9,"url":"https://bohunek5.github.io/likczarter/jacht/solina-22.html","name":"Czarter Solina 22"}]}]}</script>
 </head>
 <body>
-  <!-- Wspólny zestaw ostrych symboli żeglarskich SVG (koło sterowe, kotwica, kompas, żagiel) -->
+  
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
       <symbol id="icon-helm" viewBox="0 0 100 100">
-        <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="5.2"/>
-        <circle cx="50" cy="50" r="10.5" fill="none" stroke="currentColor" stroke-width="4.4"/>
+        <circle cx="50" cy="50" r="29" fill="none" stroke="currentColor" stroke-width="5.2"/>
+        <circle cx="50" cy="50" r="10" fill="none" stroke="currentColor" stroke-width="4.4"/>
         <circle cx="50" cy="50" r="3.6" fill="currentColor"/>
         <g stroke="currentColor" stroke-width="4.4" stroke-linecap="round">
-          <line x1="50" y1="6" x2="50" y2="39.5"/>
-          <line x1="50" y1="60.5" x2="50" y2="94"/>
-          <line x1="6" y1="50" x2="39.5" y2="50"/>
-          <line x1="60.5" y1="50" x2="94" y2="50"/>
-          <line x1="18.9" y1="18.9" x2="42.5" y2="42.5"/>
-          <line x1="57.5" y1="57.5" x2="81.1" y2="81.1"/>
-          <line x1="81.1" y1="18.9" x2="57.5" y2="42.5"/>
-          <line x1="42.5" y1="57.5" x2="18.9" y2="81.1"/>
+          <line x1="50" y1="6" x2="50" y2="40"/><line x1="50" y1="60" x2="50" y2="94"/>
+          <line x1="6" y1="50" x2="40" y2="50"/><line x1="60" y1="50" x2="94" y2="50"/>
+          <line x1="18.9" y1="18.9" x2="42.9" y2="42.9"/><line x1="57.1" y1="57.1" x2="81.1" y2="81.1"/>
+          <line x1="81.1" y1="18.9" x2="57.1" y2="42.9"/><line x1="42.9" y1="57.1" x2="18.9" y2="81.1"/>
         </g>
         <g fill="currentColor">
           <circle cx="50" cy="6" r="3.4"/><circle cx="50" cy="94" r="3.4"/>
@@ -157,63 +56,49 @@
       <symbol id="icon-sail" viewBox="0 0 24 24">
         <path d="M12 3v14M12 3l7 12h-7M12 6 6 15h6M3 19c2 1.4 4.5 1.4 6.5 0 2 1.4 4.5 1.4 6.5 0 1.8 1.2 3.5 1.3 5 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
       </symbol>
+      <symbol id="icon-phone" viewBox="0 0 24 24">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
     </defs>
   </svg>
-
   <a class="skip-link" href="#main">Przejdź do głównej treści</a>
-
-  <!-- JASNY GÓRNY PASEK KONTAKTOWY -->
-  <div class="topbar">
-    <div class="container topbar__inner">
-      <div class="topbar__left">
-        <span class="topbar__badge">
-          <svg width="14" height="14" aria-hidden="true"><use href="#icon-helm"/></svg>
-          Od 1996 roku · 30 lat na Mazurach
-        </span>
-        <span>Yacht Port Piękna Góra k. Giżycka</span>
-      </div>
-      <div class="topbar__right">
-        <a class="topbar__link" href="tel:+48602736953">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          <span>+48 602 736 953</span>
-        </a>
-        <a class="topbar__link topbar__email" href="mailto:biuro@lik-czarter.pl">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
-          <span>biuro@lik-czarter.pl</span>
-        </a>
-        <button type="button" class="theme-btn" id="theme-toggle">Tryb ciemny</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- NAGŁÓWEK Z OBRACAJĄCYM SIĘ KOŁEM STEROWYM -->
+  
   <header class="site-header">
     <div class="container site-header__inner">
-      <a class="brand" href="#start" aria-label="LIK Czarter — strona główna">
-        <span class="brand__emblem">
-          <svg class="brand__wheel" aria-hidden="true"><use href="#icon-helm"/></svg>
-          <img class="brand__logo" src="./assets/logo-lik.webp" width="44" height="42" alt="Logo LIK Czarter Jacht">
-        </span>
+      <a class="brand" href="./index.html" aria-label="LIK Czarter — strona główna">
+        <img class="brand__logo" src="./assets/logo-lik.webp" width="48" height="46" alt="Logo LIK Czarter">
+        <span class="brand__divider" aria-hidden="true"></span>
         <span class="brand__text">
-          <span class="brand__name">LIK CZARTER</span>
-          <span class="brand__sub">Piękna Góra · Giżycko</span>
+          <span class="brand__name">LIK Czarter</span>
+          <span class="brand__sub">Piękna Góra · od 1996</span>
         </span>
       </a>
 
       <nav class="main-nav" id="main-nav" aria-label="Główna nawigacja">
-        <a href="#flota">Flota (9)</a>
-        <a href="#cennik">Cennik 2026</a>
-        <a href="#trasy">Trasy z portu</a>
-        <a href="#o-nas">O nas</a>
-        <a href="#faq">FAQ</a>
-        <a href="#kontakt">Kontakt</a>
-        <a href="#kontakt" class="btn btn--primary main-nav__cta">Sprawdź dostępność</a>
+        <a href="./flota.html">Flota (9)</a>
+        <a href="./cennik.html">Cennik 2026</a>
+        <a href="./port-i-trasy.html">Port i trasy</a>
+        <a href="./o-nas.html">O nas</a>
+        <a href="./faq.html">FAQ</a>
+        <a href="./kontakt.html">Kontakt</a>
+        <a href="tel:+48602736953" class="main-nav__phone">
+          <svg width="16" height="16" aria-hidden="true"><use href="#icon-phone"/></svg>
+          +48 602 736 953
+        </a>
+        <a href="./kontakt.html" class="btn btn--primary main-nav__cta">Sprawdź termin</a>
       </nav>
 
       <div class="header-actions">
-        <a href="#kontakt" class="btn btn--primary">Sprawdź dostępność</a>
+        <a class="header-phone" href="tel:+48602736953">
+          <svg width="16" height="16" aria-hidden="true"><use href="#icon-phone"/></svg>
+          <span>+48 602 736 953</span>
+        </a>
+        <a href="./kontakt.html" class="btn btn--primary btn--sm">Sprawdź termin</a>
         <a href="tel:+48602736953" class="mobile-call-btn" aria-label="Zadzwoń do LIK Czarter: +48 602 736 953">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <svg width="20" height="20" aria-hidden="true"><use href="#icon-phone"/></svg>
         </a>
         <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="main-nav" aria-label="Otwórz menu">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
@@ -221,531 +106,481 @@
       </div>
     </div>
   </header>
-
   <main id="main">
-    <!-- JASNY, SŁONECZNY HERO MARINY MAZURSKIEJ + ZNAK WODNY KOŁA STEROWEGO -->
-    <section class="hero" id="start" aria-label="LIK Czarter — czarter jachtów na Mazurach">
-      <div class="hero__media">
-        <img class="hero__img" src="./assets/hero-sunny-mazury.webp" width="1440" height="960" fetchpriority="high" alt="Słoneczna marina pełna jachtów żaglowych na Mazurach — LIK Czarter Piękna Góra">
-        <div class="hero__scrim" aria-hidden="true"></div>
-      </div>
-
-      <svg class="hero__helm-watermark" viewBox="0 0 100 100" aria-hidden="true"><use href="#icon-helm"/></svg>
-
-      <div class="container">
-        <div class="hero__content">
-          <span class="hero__eyebrow">
-            <svg width="15" height="15" aria-hidden="true"><use href="#icon-anchor"/></svg>
-            Rodzinny armator od 1996 roku · Yacht Port Piękna Góra
-          </span>
-          <h1>Czarter jachtów na Mazurach — <em style="white-space:nowrap">LIK Czarter</em></h1>
-          <p class="hero__lead">
-            9 zadbanych jachtów żaglowych od 22 do 30 stóp bezpośrednio od armatora. Wypłyń z Pięknej Góry koło Giżycka — na północ ku Mamrom albo na południe w stronę Śniardw.
-          </p>
-          <div class="hero__quick-stats">
-            <span>
-              <svg width="15" height="15" aria-hidden="true"><use href="#icon-helm"/></svg>
-              Cennik 2026 od 170 zł/doba
+    
+    <!-- SŁONECZNY HERO Z KOŁEM STEROWYM (ZERO CIEMNEJ ZASŁONY I ZERO NACHODZEŃ) -->
+    <section class="hero" aria-label="LIK Czarter — czarter jachtów na Mazurach">
+      <div class="hero__stage">
+        <div class="hero__media">
+          <img class="hero__img" src="./assets/hero-sailing-sun.webp" width="1344" height="756" fetchpriority="high" alt="Słoneczny jacht żaglowy z kołem sterowym i tekowym kokpitem na Mazurach — LIK Czarter">
+          <div class="hero__wash" aria-hidden="true"></div>
+        </div>
+        <div class="container hero__inner">
+          <div class="hero__copy">
+            <span class="hero__pill">
+              <svg aria-hidden="true"><use href="#icon-helm"/></svg>
+              Od 1996 roku · Yacht Port Piękna Góra
             </span>
-            <span>
-              <svg width="15" height="15" aria-hidden="true"><use href="#icon-anchor"/></svg>
-              Rabaty do 15%
-            </span>
-            <span>
-              <svg width="15" height="15" aria-hidden="true"><use href="#icon-sail"/></svg>
-              Pełne OC/AC/NW i serwis na szlaku
-            </span>
+            <h1>Czarter jachtów na Mazurach. <em>Prosto od armatora.</em></h1>
+            <p class="hero__lead">
+              9 zadbanych jachtów żaglowych od 22 do 30 stóp w sercu Wielkich Jezior koło Giżycka. Przejrzysty cennik 2026 od 170 zł/doba, rabaty do 15% i pełny serwis na szlaku.
+            </p>
+            <div class="hero__actions">
+              <a href="./flota.html" class="btn btn--primary">Zobacz flotę i ceny 2026</a>
+              <a href="tel:+48602736953" class="btn btn--outline">Zadzwoń: +48 602 736 953</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- WYSZUKIWARKA TERMINU + ŻEGLARSKIE 4 KROKI REJSU (WIBE DZIKI HARSZ) -->
-    <div class="container finder-wrap">
-      <form class="finder-bar" id="finder-form" aria-label="Wyszukiwarka jachtów i cen na sezon 2026">
-        <div class="field">
-          <label for="finder-season">Termin w sezonie 2026</label>
-          <select id="finder-season"></select>
-        </div>
-
-        <div class="field">
-          <label id="crew-label">Liczba osób</label>
-          <div class="stepper" role="group" aria-labelledby="crew-label">
-            <button type="button" id="crew-minus" aria-label="Zmniejsz liczbę osób">−</button>
-            <span class="stepper__val" id="crew-val">2 os.</span>
-            <button type="button" id="crew-plus" aria-label="Zwiększ liczbę osób">+</button>
+    <!-- WYSZUKIWARKA SEZONU 2026 + PASEK ZAUFANIA -->
+    <section class="finder-section" aria-label="Wyszukiwarka jachtów 2026">
+      <div class="container">
+        <form class="finder-bar" id="home-finder-form">
+          <div class="field">
+            <label for="finder-season">Termin w sezonie 2026</label>
+            <select id="finder-season"></select>
           </div>
+
+          <div class="field">
+            <label id="crew-label">Liczba osób</label>
+            <div class="stepper" role="group" aria-labelledby="crew-label">
+              <button type="button" id="crew-minus" aria-label="Zmniejsz liczbę osób">−</button>
+              <span class="stepper__val" id="crew-val">2 os.</span>
+              <button type="button" id="crew-plus" aria-label="Zwiększ liczbę osób">+</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="finder-category">Długość lub wyposażenie</label>
+            <select id="finder-category">
+              <option value="all">Cała flota (9 jachtów)</option>
+              <option value="over82">Powyżej 8,20 m (Antila 30, Antila 27)</option>
+              <option value="mid">7,00 – 8,20 m (Sedna, Phobos, Aquantic, Antila 24.4)</option>
+              <option value="under7">Do 7,00 m (Solina 22)</option>
+              <option value="heating">Z ogrzewaniem Webasto</option>
+              <option value="cabins3">3 zamykane kabiny</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn--primary">Szukaj jachtu</button>
+        </form>
+
+        <div class="trust-strip" aria-label="Atuty LIK Czarter">
+          <span class="trust-item"><svg aria-hidden="true"><use href="#icon-helm"/></svg>30 lat tradycji (od 1996)</span>
+          <span class="trust-item"><svg aria-hidden="true"><use href="#icon-check"/></svg>Bez pośredników</span>
+          <span class="trust-item"><svg aria-hidden="true"><use href="#icon-anchor"/></svg>Rabaty sumowane do 15%</span>
+          <span class="trust-item"><svg aria-hidden="true"><use href="#icon-compass"/></svg>Zadatek 30%</span>
+          <span class="trust-item"><svg aria-hidden="true"><use href="#icon-sail"/></svg>OC/AC/NW i serwis na szlaku</span>
         </div>
+      </div>
+    </section>
 
-        <div class="field">
-          <label for="finder-category">Długość / wyposażenie</label>
-          <select id="finder-category">
-            <option value="all">Cała flota (9 jachtów)</option>
-            <option value="under7">Do 7,00 m (Solina 22)</option>
-            <option value="mid">7,00 – 8,20 m (Sedna, Phobos, Antila 24.4, Aquantic)</option>
-            <option value="over82">Powyżej 8,20 m (Antila 27 Familii, Antila 30)</option>
-            <option value="heating">Z ogrzewaniem Webasto</option>
-            <option value="cabins3">3 zamykane kabiny</option>
-          </select>
-        </div>
-
-        <button type="submit" class="btn btn--primary" style="min-height:44px">Pokaż jachty i ceny</button>
-      </form>
-
-      <!-- 4-KROKOWA ŚCIEŻKA ŻEGLARSKA (WIBE DZIKI HARSZ: JASNO, PRZEJRZYŚCIE, Z KOŁEM STEROWYM) -->
-      <section class="journey-strip" aria-label="Jak przebiega czarter w LIK Czarter">
-        <div class="journey-strip__head">
-          <span class="journey-strip__eyebrow">
-            <svg width="18" height="18" style="color:var(--brass)" aria-hidden="true"><use href="#icon-helm"/></svg>
+    <!-- 4-KROKOWA PODRÓŻ ŻEGLARSKA NA CZYSTEJ BIELI (WIBE DZIKI HARSZ) -->
+    <section class="journey-band" aria-labelledby="journey-title">
+      <div class="container">
+        <div class="journey-head">
+          <span class="eyebrow" id="journey-title">
+            <svg aria-hidden="true"><use href="#icon-helm"/></svg>
             Od wyboru jachtu do wyjścia na wodę
           </span>
-          <a href="#cennik" style="font-size:13px;font-weight:700;color:var(--navy-mid);text-decoration:underline;text-underline-offset:4px">Zobacz cennik 2026 →</a>
+          <a class="text-link" href="./cennik.html">Sprawdź pełny cennik 2026 →</a>
         </div>
 
-        <div class="journey-steps" id="journey-steps">
-          <div class="journey-step is-active" data-step="0">
+        <ol class="journey-steps" id="journey-steps">
+          <li class="journey-step is-active">
             <div class="journey-step__top">
-              <span class="journey-step__icon" aria-hidden="true"><svg width="28" height="28"><use href="#icon-helm"/></svg></span>
+              <div class="journey-step__art"><img src="./assets/step-1-helm.webp" width="74" height="74" alt="Drewniano-mosiężne koło sterowe"></div>
               <span class="journey-step__line"><span></span></span>
               <span class="journey-step__num">01</span>
             </div>
-            <strong>Wybierasz jacht i termin</strong>
-            <small>9 jednostek od 4 do 10 osób — Antila, Sedna, Phobos, Aquantic i Solina.</small>
-          </div>
+            <strong>Wybierasz jacht</strong>
+            <small>9 modeli od 4 do 10 koi — od zwinnej Soliny 22 po flagową Antilę 30 z kołem sterowym.</small>
+          </li>
 
-          <div class="journey-step" data-step="1">
+          <li class="journey-step">
             <div class="journey-step__top">
-              <span class="journey-step__icon" aria-hidden="true"><svg width="26" height="26"><use href="#icon-anchor"/></svg></span>
+              <div class="journey-step__art"><img src="./assets/step-2-anchor.webp" width="74" height="74" alt="Kotwica żeglarska z liną"></div>
               <span class="journey-step__line"><span></span></span>
               <span class="journey-step__num">02</span>
             </div>
-            <strong>Rezerwujesz bez pośredników</strong>
-            <small>30% zadatku i rabaty sumowane aż do 15% bezpośrednio u armatora.</small>
-          </div>
+            <strong>Rezerwujesz u armatora</strong>
+            <small>Bez prowizji portali. 30% zadatku i rabaty łączone aż do 15% na sezon 2026.</small>
+          </li>
 
-          <div class="journey-step" data-step="2">
+          <li class="journey-step">
             <div class="journey-step__top">
-              <span class="journey-step__icon" aria-hidden="true"><svg width="26" height="26"><use href="#icon-compass"/></svg></span>
+              <div class="journey-step__art"><img src="./assets/step-3-port.webp" width="74" height="74" alt="Knaga portowa z liną cumowniczą i kluczem"></div>
               <span class="journey-step__line"><span></span></span>
               <span class="journey-step__num">03</span>
             </div>
             <strong>Odbiór w Pięknej Górze</strong>
-            <small>Sobota 16:00–19:00, strzeżony parking, omówienie jachtu i pełna butla gazu.</small>
-          </div>
+            <small>Sobota 16:00–19:00. Strzeżony parking, omówienie takielunku i pełna butla gazu.</small>
+          </li>
 
-          <div class="journey-step" data-step="3">
+          <li class="journey-step">
             <div class="journey-step__top">
-              <span class="journey-step__icon" aria-hidden="true"><svg width="26" height="26"><use href="#icon-sail"/></svg></span>
+              <div class="journey-step__art"><img src="./assets/step-4-sail.webp" width="74" height="74" alt="Biały jacht żaglowy pod żaglami"></div>
               <span class="journey-step__line"><span></span></span>
               <span class="journey-step__num">04</span>
             </div>
-            <strong>Stawiasz żagle na Mazurach</strong>
-            <small>Prosto na Kisajno i Mamry albo przez Giżycko na Niegocin i Śniardwy.</small>
-          </div>
-        </div>
+            <strong>Stawiasz żagle</strong>
+            <small>Wychodzisz wprost na Kisajno i Mamry albo przez Giżycko na Niegocin i Śniardwy.</small>
+          </li>
+        </ol>
 
-        <div class="journey-strip__foot">
-          <span>Zmiany załóg w soboty (odbiór 16:00–19:00, zdanie 9:00–12:00) · Pełne ubezpieczenie OC/AC/NW i serwis na szlaku.</span>
+        <div class="journey-foot">
+          <span>Zmiany załóg w soboty (odbiór 16:00–19:00, zdanie 9:00–12:00) · Yacht Port Piękna Góra 4C k. Giżycka.</span>
           <button type="button" class="journey-pause-btn" id="journey-pause">Pauza kroków</button>
         </div>
-      </section>
-    </div>
-
-    <!-- GŁÓWNA SEKCJA PORTALOWA: FLOTA (LEWO) + RABATY I PORT (PRAWO) -->
-    <section class="section" id="flota" aria-labelledby="heading-flota">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-eyebrow">
-              <svg width="16" height="16" aria-hidden="true"><use href="#icon-helm"/></svg>
-              Flota 2026 · 9 zadbanych jachtów żaglowych
-            </span>
-            <h2 id="heading-flota">Wybierz swój jacht na Mazury</h2>
-            <p>Od zwinnej Soliny 22 dla 4 osób po flagową Antilę 30 z trzema kabinami, kołem sterowym, sterem strumieniowym i ogrzewaniem Webasto.</p>
-          </div>
-          <a href="#cennik" class="btn btn--outline">Pełny cennik 2026</a>
-        </div>
-
-        <div class="portal-grid">
-          <!-- LEWA KOLUMNA -->
-          <div>
-            <div class="panel-card">
-              <div class="featured-stage" id="featured-stage"></div>
-              <div class="featured-thumbs" id="featured-thumbs" aria-label="Szybki wybór popularnych jachtów"></div>
-
-              <div class="filter-chips" role="group" aria-label="Filtruj flotę">
-                <button type="button" class="chip" data-filter="all" aria-pressed="true">Wszystkie (9)</button>
-                <button type="button" class="chip" data-filter="over82" aria-pressed="false">Pow. 8,2 m</button>
-                <button type="button" class="chip" data-filter="mid" aria-pressed="false">7,0 – 8,2 m</button>
-                <button type="button" class="chip" data-filter="under7" aria-pressed="false">Do 7 m</button>
-                <button type="button" class="chip" data-filter="heating" aria-pressed="false">Z ogrzewaniem</button>
-                <button type="button" class="chip" data-filter="cabins3" aria-pressed="false">3 kabiny</button>
-              </div>
-
-              <div class="fleet-status" id="fleet-status" aria-live="polite"></div>
-              <div class="fleet-grid" id="fleet-grid"></div>
-            </div>
-          </div>
-
-          <!-- PRAWA KOLUMNA: JASNE KARTY RABATÓW I PORTU -->
-          <aside class="rail-sticky" aria-label="Rabaty i port bazowy">
-            <div class="panel-card" id="rabaty">
-              <h3 class="rail-title">
-                <svg width="22" height="22" style="color:var(--brass)" aria-hidden="true"><use href="#icon-helm"/></svg>
-                Rabaty sezon 2026
-              </h3>
-              <p class="rail-sub">Zaznacz zniżki, które Cię dotyczą — stawki w cenniku i kalkulatorze przeliczą się od razu.</p>
-
-              <div class="discount-meter">
-                <svg class="discount-meter__watermark" aria-hidden="true"><use href="#icon-helm"/></svg>
-                <div style="position:relative;z-index:1">
-                  <span style="display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-muted)">Łączny rabat</span>
-                  <strong style="font-size:13px;color:var(--navy)">Maksymalnie do 15%</strong>
-                </div>
-                <span class="discount-meter__val" id="discount-total" style="position:relative;z-index:1">0%</span>
-              </div>
-              <div id="discount-list"></div>
-            </div>
-
-            <div class="panel-card" id="port">
-              <h3 class="rail-title">
-                <svg width="20" height="20" style="color:var(--teal)" aria-hidden="true"><use href="#icon-anchor"/></svg>
-                Yacht Port Piękna Góra
-              </h3>
-              <p class="rail-sub">Piękna Góra 4C, 11-500 Giżycko — samo serce Wielkich Jezior.</p>
-              <div class="port-photo">
-                <img src="./assets/port-piekna-gora.webp" width="819" height="614" loading="lazy" alt="Jachty zacumowane w Yacht Port Piękna Góra koło Giżycka">
-              </div>
-              <ul class="port-list">
-                <li>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                  <span><strong>Start na dwa kierunki:</strong> północ (Kisajno, Dargin, Mamry) oraz południe (Niegocin, Śniardwy).</span>
-                </li>
-                <li>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                  <span><strong>Zaplecze portowe:</strong> strzeżony parking, sanitariaty, sklepy, gastronomia i serwis.</span>
-                </li>
-                <li>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                  <span><strong>Zmiany załóg (soboty):</strong> odbiór 16:00–19:00, zdanie 9:00–12:00.</span>
-                </li>
-              </ul>
-              <a class="btn btn--outline btn--sm" style="width:100%" href="https://maps.google.com/maps?z=16&q=pi%C4%99kna+g%C3%B3ra+4c,+11-500+gi%C5%BCycko" target="_blank" rel="noopener noreferrer">Otwórz dojazd w Google Maps ↗</a>
-            </div>
-          </aside>
-        </div>
       </div>
     </section>
 
-    <div class="container"><div class="nautical-divider" aria-hidden="true"><svg><use href="#icon-helm"/></svg></div></div>
-
-    <!-- CENNIK 2026 + JASNY KALKULATOR KOSZTU CZARTERU -->
-    <section class="section section--cream" id="cennik" aria-labelledby="heading-cennik">
+    <!-- REDAKCYJNA OPOWIEŚĆ O ARMATORZE -->
+    <section class="section" aria-labelledby="intro-title">
       <div class="container">
-        <div class="section-header">
+        <div class="editorial-split">
           <div>
-            <span class="section-eyebrow">
-              <svg width="16" height="16" aria-hidden="true"><use href="#icon-anchor"/></svg>
-              Przejrzyste stawki · Zmiany załóg w soboty
+            <span class="eyebrow">
+              <svg aria-hidden="true"><use href="#icon-anchor"/></svg>
+              Rodzinny armator · Giżycko
             </span>
-            <h2 id="heading-cennik">Cennik czarteru 2026 i kalkulator wyceny</h2>
-            <p>Wybierz jacht, termin i długość rejsu — policzysz dokładny koszt czarteru z rabatami, sprzątaniem i wysokością 30% zadatku.</p>
+            <h2 id="intro-title">Trzy dekady pod żaglami.<br><em>Bez pośredników.</em></h2>
           </div>
-        </div>
-
-        <div class="calc-grid">
-          <div class="panel-card">
-            <h3 style="margin:0 0 14px;font-family:var(--font-display);font-size:20px;color:var(--navy)">Oblicz koszt rejsu w 10 sekund</h3>
-            <div class="calc-inputs">
-              <div class="field">
-                <label for="calc-yacht">Jacht</label>
-                <select id="calc-yacht"></select>
-              </div>
-              <div class="field">
-                <label for="calc-season">Okres w sezonie 2026</label>
-                <select id="calc-season"></select>
-              </div>
-              <div class="field">
-                <label for="calc-days">Długość czarteru</label>
-                <select id="calc-days">
-                  <option value="7" selected>7 dób (tydzień, sobota–sobota)</option>
-                  <option value="14">14 dób (dwa tygodnie · rabat −5%)</option>
-                  <option value="4">4 doby (+20% dopłata krótki czarter)</option>
-                  <option value="3">3 doby (+30% dopłata krótki czarter)</option>
-                  <option value="2">2 doby (+40% dopłata krótki czarter)</option>
-                </select>
-              </div>
-              <div class="field" style="justify-content:end">
-                <label class="discount-check" style="margin:0;min-height:44px;align-items:center">
-                  <input type="checkbox" id="calc-wc">
-                  <span><strong>Toaleta chemiczna (+30 zł)</strong></span>
-                </label>
-              </div>
-            </div>
-            <p style="margin:14px 0 0;font-size:13px;color:var(--ink-muted)">
-              Rabaty (do 15%) możesz zaznaczyć w panelu <a href="#rabaty" style="color:var(--navy-mid);font-weight:700;text-decoration:underline">Rabaty sezon 2026</a> powyżej — kalkulator uwzględnia je automatycznie.
+          <div class="editorial-copy">
+            <p class="editorial-copy__lead">
+              W Pięknej Górze od 1996 roku przygotowujemy jachty osobiście — tak, jakbyśmy sami mieli na nich jutro wypłynąć.
             </p>
-          </div>
-
-          <div class="calc-summary" id="calc-summary" aria-live="polite"></div>
-        </div>
-
-        <p class="table-swipe-hint" aria-hidden="true">← Przesuń tabelę w bok, aby zobaczyć wszystkie 8 terminów 2026 →</p>
-        <div class="table-scroll" role="region" aria-label="Tabela cen czarteru na sezon 2026" tabindex="0">
-          <table class="price-table">
-            <thead id="price-table-head"></thead>
-            <tbody id="price-table-body"></tbody>
-          </table>
-        </div>
-
-        <div class="table-notes">
-          <div class="note-box">
-            <strong>Zadatek i płatność</strong>
-            30% zadatku przy zawarciu umowy czarteru (w razie rezygnacji zadatek nie podlega zwrotowi). Pozostała kwota gotówką w dniu wydania jachtu.
-          </div>
-          <div class="note-box">
-            <strong>Kaucja i opłaty stałe</strong>
-            Zwrotna kaucja 500 / 1000 / 2000 zł (zależnie od modelu). Obowiązkowe sprzątanie 100 zł, toaleta chemiczna 30 zł (opróżnia najemca).
-          </div>
-          <div class="note-box">
-            <strong>Czartery krótsze niż 7 dni</strong>
-            Dopłata do stawki dobowej wynosi +20% przy 4 dobach, +30% przy 3 dobach oraz +40% przy 2 dobach.
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PLANER TRAS Z PIĘKNEJ GÓRY -->
-    <section class="section" id="trasy" aria-labelledby="heading-trasy">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-eyebrow">
-              <svg width="16" height="16" aria-hidden="true"><use href="#icon-compass"/></svg>
-              Nawigacja z Yacht Port Piękna Góra
-            </span>
-            <h2 id="heading-trasy">Gdzie popłynąć z naszego portu?</h2>
-            <p>Z Pięknej Góry wypływasz od razu na otwarte wody Kisajna albo kierujesz się na południe przez Giżycko ku Niegocinowi i Śniardwom.</p>
-          </div>
-        </div>
-
-        <div class="route-tabs" id="route-tabs" role="group" aria-label="Wybierz proponowaną trasę"></div>
-        <div class="panel-card" id="route-panel"></div>
-      </div>
-    </section>
-
-    <div class="container"><div class="nautical-divider" aria-hidden="true"><svg><use href="#icon-helm"/></svg></div></div>
-
-    <!-- KOKPIT Z KOŁEM STEROWYM + DLACZEGO LIK CZARTER -->
-    <section class="section section--cream" id="o-nas" aria-labelledby="heading-onas">
-      <div class="container">
-        <div class="helm-feature">
-          <div class="helm-feature__media">
-            <img src="./assets/hero-helm-ster.webp" width="1024" height="400" loading="lazy" alt="Słoneczny kokpit jachtu z kołem sterowym i tekiem na Mazurach — LIK Czarter">
-          </div>
-          <div>
-            <span class="section-eyebrow">
-              <svg width="16" height="16" aria-hidden="true"><use href="#icon-helm"/></svg>
-              Rodzinny armator od 1996 roku
-            </span>
-            <h3 id="heading-onas">Za sterem od trzech dekad — jachty przygotowane po żeglarsku</h3>
             <p>
-              Nie jesteśmy pośrednikiem z drugiego końca kraju. Osobiście dbamy o takielunek, żagle, silniki i czystość kabin na kei w Pięknej Górze. Doradzimy model dla początkującej załogi i podpowiemy ciche zatoki poza głównym szlakiem.
+              Rozmawiasz bezpośrednio z armatorem, a nie z call center. Dobierzemy model do doświadczenia Twojej załogi, pokażemy spokojne zatoki poza głównym szlakiem i dopilnujemy, żeby żagle, silnik i ogrzewanie działały bez zarzutu od pierwszego halsu.
             </p>
-            <a href="#kontakt" class="btn btn--navy">Porozmawiaj z armatorem</a>
+            <a class="text-link" href="./o-nas.html">Poznaj LIK Czarter bliżej →</a>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="benefits-grid">
-          <article class="benefit-card">
-            <span class="benefit-card__icon" aria-hidden="true"><svg width="24" height="24"><use href="#icon-helm"/></svg></span>
-            <h3>30 lat doświadczenia na Mazurach</h3>
-            <p>Działamy nieprzerwanie od 1996 roku. Jasne umowy, punktualne wydania jachtów i rzetelna opieka od kwietnia do października.</p>
+    <!-- WYBRANE JACHTY Z FLOTY 2026 (LINKI DO DEDYKOWANYCH PODSTRON JACHTÓW!) -->
+    <section class="section section--white" aria-labelledby="home-fleet-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">
+              <svg aria-hidden="true"><use href="#icon-helm"/></svg>
+              Flota 2026 · 9 własnych jednostek
+            </span>
+            <h2 id="home-fleet-title">Wybierz jacht na swój rejs</h2>
+            <p>Każdy model ma osobną stronę z pełną galerią, parametrami technicznymi, listą wyposażenia i własnym kalkulatorem wyceny na 2026 rok.</p>
+          </div>
+          <a href="./flota.html" class="btn btn--outline">Wszystkie 9 jachtów →</a>
+        </div>
+
+        <div class="fleet-grid">
+          
+          <article class="yacht-card">
+            <a class="yacht-card__media" href="./jacht/antila-30.html" aria-label="Zobacz szczegóły jachtu Antila 30">
+              <img src="./assets/antila-30.webp" width="640" height="400" loading="lazy" alt="Antila 30 — czarter jachtu Mazury LIK Czarter">
+              <img class="yacht-card__img-alt" src="./assets/antila-30-2.webp" width="640" height="400" loading="lazy" alt="Antila 30 — pokład i wnętrze">
+              <span class="yacht-card__badge">Flagowy · 2023</span>
+            </a>
+            <div class="yacht-card__body">
+              <div class="yacht-card__meta-top">
+                <span>Powyżej 8,20 m</span>
+                <span>Rocznik 2023</span>
+              </div>
+              <h3 class="yacht-card__title"><a href="./jacht/antila-30.html">Antila 30</a></h3>
+              <div class="yacht-specs">
+                <div><span>Długość</span><strong>9,45 m</strong></div>
+                <div><span>Koje</span><strong>8+2</strong></div>
+                <div><span>Żagle</span><strong>41 m²</strong></div>
+              </div>
+              <p class="yacht-card__desc">Flagowy jacht z 3 zamykanymi kabinami, dziobowym sterem strumieniowym, elektrycznym WC ze zbiornikiem 60 l, ciepłą wodą, ogrzewaniem Webasto i pełnym tentem.</p>
+              <div class="yacht-tags"><span class="tag">Ogrzewanie Webasto</span><span class="tag">Ster strumieniowy</span><span class="tag">3 zamykane kabiny</span></div>
+              <div class="yacht-card__foot">
+                <div class="yacht-card__price-line">
+                  <span class="yacht-card__price">od 650 zł <small>/ doba</small></span>
+                  <span style="font-size:12px;color:var(--ink-muted)">Kaucja 2000 zł</span>
+                </div>
+                <div class="yacht-card__actions">
+                  <a class="btn btn--outline btn--sm" href="./jacht/antila-30.html">Karta jachtu</a>
+                  <a class="btn btn--primary btn--sm" href="./kontakt.html?jacht=antila-30">Rezerwuj</a>
+                </div>
+              </div>
+            </div>
           </article>
 
-          <article class="benefit-card">
-            <span class="benefit-card__icon" aria-hidden="true"><svg width="24" height="24"><use href="#icon-anchor"/></svg></span>
-            <h3>Pełne ubezpieczenie i serwis na szlaku</h3>
-            <p>Każdy jacht ma pełne ubezpieczenie OC, AC i NW oraz wsparcie serwisu technicznego na szlaku Wielkich Jezior Mazurskich.</p>
+          <article class="yacht-card">
+            <a class="yacht-card__media" href="./jacht/antila-27-familii.html" aria-label="Zobacz szczegóły jachtu Antila 27 Familii">
+              <img src="./assets/antila-27.webp" width="640" height="400" loading="lazy" alt="Antila 27 Familii — czarter jachtu Mazury LIK Czarter">
+              <img class="yacht-card__img-alt" src="./assets/antila-27-2.webp" width="640" height="400" loading="lazy" alt="Antila 27 Familii — pokład i wnętrze">
+              <span class="yacht-card__badge">3 kabiny · Rodzinny</span>
+            </a>
+            <div class="yacht-card__body">
+              <div class="yacht-card__meta-top">
+                <span>Powyżej 8,20 m</span>
+                <span>Rocznik 2022</span>
+              </div>
+              <h3 class="yacht-card__title"><a href="./jacht/antila-27-familii.html">Antila 27 Familii</a></h3>
+              <div class="yacht-specs">
+                <div><span>Długość</span><strong>8,24 m</strong></div>
+                <div><span>Koje</span><strong>8+2</strong></div>
+                <div><span>Żagle</span><strong>38 m²</strong></div>
+              </div>
+              <p class="yacht-card__desc">Rodzinna wersja cenionej Antili 27 rozbudowana o 3 zamykane kabiny. Łączy szybkie, pewne żeglowanie z komfortem dla 8–10 osób i ogrzewaniem Webasto.</p>
+              <div class="yacht-tags"><span class="tag">Ogrzewanie Webasto</span><span class="tag">3 zamykane kabiny</span></div>
+              <div class="yacht-card__foot">
+                <div class="yacht-card__price-line">
+                  <span class="yacht-card__price">od 400 zł <small>/ doba</small></span>
+                  <span style="font-size:12px;color:var(--ink-muted)">Kaucja 1000 zł</span>
+                </div>
+                <div class="yacht-card__actions">
+                  <a class="btn btn--outline btn--sm" href="./jacht/antila-27-familii.html">Karta jachtu</a>
+                  <a class="btn btn--primary btn--sm" href="./kontakt.html?jacht=antila-27-familii">Rezerwuj</a>
+                </div>
+              </div>
+            </div>
           </article>
 
-          <article class="benefit-card">
-            <span class="benefit-card__icon" aria-hidden="true"><svg width="24" height="24"><use href="#icon-sail"/></svg></span>
-            <h3>Dla doświadczonych i bez patentu</h3>
-            <p>Pomagamy dobrać jednostkę do wielkości i stażu załogi. Zapewniamy również możliwość czarteru ze sternikiem (kapitanem).</p>
+          <article class="yacht-card">
+            <a class="yacht-card__media" href="./jacht/sedna-26.html" aria-label="Zobacz szczegóły jachtu Sedna 26">
+              <img src="./assets/sedna-26.webp" width="640" height="400" loading="lazy" alt="Sedna 26 — czarter jachtu Mazury LIK Czarter">
+              <img class="yacht-card__img-alt" src="./assets/sedna-26-2.webp" width="640" height="400" loading="lazy" alt="Sedna 26 — pokład i wnętrze">
+              <span class="yacht-card__badge">Obszerne wnętrze</span>
+            </a>
+            <div class="yacht-card__body">
+              <div class="yacht-card__meta-top">
+                <span>7,00 – 8,20 m</span>
+                <span>Rocznik 2021</span>
+              </div>
+              <h3 class="yacht-card__title"><a href="./jacht/sedna-26.html">Sedna 26</a></h3>
+              <div class="yacht-specs">
+                <div><span>Długość</span><strong>7,65 m</strong></div>
+                <div><span>Koje</span><strong>6+1</strong></div>
+                <div><span>Żagle</span><strong>31,5 m²</strong></div>
+              </div>
+              <p class="yacht-card__desc">Wygodny, łatwy w prowadzeniu jacht turystyczny dla maksymalnie 7 osób. Wszystkie fały sprowadzone do kokpitu umożliwiają obsługę nawet w 2 osoby.</p>
+              <div class="yacht-tags"><span class="tag">Ogrzewanie Webasto</span></div>
+              <div class="yacht-card__foot">
+                <div class="yacht-card__price-line">
+                  <span class="yacht-card__price">od 250 zł <small>/ doba</small></span>
+                  <span style="font-size:12px;color:var(--ink-muted)">Kaucja 1000 zł</span>
+                </div>
+                <div class="yacht-card__actions">
+                  <a class="btn btn--outline btn--sm" href="./jacht/sedna-26.html">Karta jachtu</a>
+                  <a class="btn btn--primary btn--sm" href="./kontakt.html?jacht=sedna-26">Rezerwuj</a>
+                </div>
+              </div>
+            </div>
           </article>
 
-          <article class="benefit-card">
-            <span class="benefit-card__icon" aria-hidden="true"><svg width="24" height="24"><use href="#icon-compass"/></svg></span>
-            <h3>Bogate wyposażenie w standardzie</h3>
-            <p>Ogrzewanie Webasto, lodówki 12V, sztywne sztagi z rolerem, lazy jack, bramki do masztu i wyposażone kambuty na pokładzie.</p>
+          <article class="yacht-card">
+            <a class="yacht-card__media" href="./jacht/aquantic-25t.html" aria-label="Zobacz szczegóły jachtu Aquantic 25T">
+              <img src="./assets/aquantic-25t.webp" width="640" height="400" loading="lazy" alt="Aquantic 25T — czarter jachtu Mazury LIK Czarter">
+              <img class="yacht-card__img-alt" src="./assets/aquantic-25t-2.webp" width="640" height="400" loading="lazy" alt="Aquantic 25T — pokład i wnętrze">
+              <span class="yacht-card__badge">Rocznik 2023 · 7,49 m</span>
+            </a>
+            <div class="yacht-card__body">
+              <div class="yacht-card__meta-top">
+                <span>7,00 – 8,20 m</span>
+                <span>Rocznik 2023</span>
+              </div>
+              <h3 class="yacht-card__title"><a href="./jacht/aquantic-25t.html">Aquantic 25T</a></h3>
+              <div class="yacht-specs">
+                <div><span>Długość</span><strong>7,49 m</strong></div>
+                <div><span>Koje</span><strong>6+2</strong></div>
+                <div><span>Żagle</span><strong>30 m²</strong></div>
+              </div>
+              <p class="yacht-card__desc">Nowoczesny jacht z rocznika 2023 w klasie do 7,5 m. Płytkie zanurzenie 33 cm, wysokość 1,85 m w kabinie, ogrzewanie Webasto i stolik w kokpicie.</p>
+              <div class="yacht-tags"><span class="tag">Ogrzewanie Webasto</span></div>
+              <div class="yacht-card__foot">
+                <div class="yacht-card__price-line">
+                  <span class="yacht-card__price">od 230 zł <small>/ doba</small></span>
+                  <span style="font-size:12px;color:var(--ink-muted)">Kaucja 1000 zł</span>
+                </div>
+                <div class="yacht-card__actions">
+                  <a class="btn btn--outline btn--sm" href="./jacht/aquantic-25t.html">Karta jachtu</a>
+                  <a class="btn btn--primary btn--sm" href="./kontakt.html?jacht=aquantic-25t">Rezerwuj</a>
+                </div>
+              </div>
+            </div>
           </article>
 
-          <article class="benefit-card">
-            <span class="benefit-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
-            <h3>Świetny port: Piękna Góra k. Giżycka</h3>
-            <p>Strzeżony parking, sklepy, gastronomia i węzeł sanitarny w porcie. Wyjście prosto na Kisajno i szybkie połączenie na Niegocin.</p>
+          <article class="yacht-card">
+            <a class="yacht-card__media" href="./jacht/phobos-25ex.html" aria-label="Zobacz szczegóły jachtu Phobos 25EX">
+              <img src="./assets/phobos-25ex.webp" width="640" height="400" loading="lazy" alt="Phobos 25EX — czarter jachtu Mazury LIK Czarter">
+              
+              <span class="yacht-card__badge">Rocznik 2022 · 7,49 m</span>
+            </a>
+            <div class="yacht-card__body">
+              <div class="yacht-card__meta-top">
+                <span>7,00 – 8,20 m</span>
+                <span>Rocznik 2022</span>
+              </div>
+              <h3 class="yacht-card__title"><a href="./jacht/phobos-25ex.html">Phobos 25EX</a></h3>
+              <div class="yacht-specs">
+                <div><span>Długość</span><strong>7,49 m</strong></div>
+                <div><span>Koje</span><strong>7</strong></div>
+                <div><span>Żagle</span><strong>30 m²</strong></div>
+              </div>
+              <p class="yacht-card__desc">Jasny, nowoczesny jacht projektu Wojciecha Spisaka z zamykaną koją rufową, prysznicem i stolikiem w kokpicie oraz kadłubem 7,49 m.</p>
+              
+              <div class="yacht-card__foot">
+                <div class="yacht-card__price-line">
+                  <span class="yacht-card__price">od 230 zł <small>/ doba</small></span>
+                  <span style="font-size:12px;color:var(--ink-muted)">Kaucja 1000 zł</span>
+                </div>
+                <div class="yacht-card__actions">
+                  <a class="btn btn--outline btn--sm" href="./jacht/phobos-25ex.html">Karta jachtu</a>
+                  <a class="btn btn--primary btn--sm" href="./kontakt.html?jacht=phobos-25ex">Rezerwuj</a>
+                </div>
+              </div>
+            </div>
           </article>
 
-          <article class="benefit-card">
-            <span class="benefit-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg></span>
-            <h3>Pośrednictwo dla właścicieli jachtów</h3>
-            <p>Posiadasz własny jacht i chcesz na nim zarabiać poza terminami prywatnych rejsów? Zajmujemy się pełną obsługą czarterów.</p>
+          <article class="yacht-card">
+            <a class="yacht-card__media" href="./jacht/solina-22.html" aria-label="Zobacz szczegóły jachtu Solina 22">
+              <img src="./assets/solina-22.webp" width="640" height="400" loading="lazy" alt="Solina 22 — czarter jachtu Mazury LIK Czarter">
+              <img class="yacht-card__img-alt" src="./assets/solina-22-2.webp" width="640" height="400" loading="lazy" alt="Solina 22 — pokład i wnętrze">
+              <span class="yacht-card__badge">Idealny dla 2–4 osób</span>
+            </a>
+            <div class="yacht-card__body">
+              <div class="yacht-card__meta-top">
+                <span>Do 7,00 m</span>
+                <span>Rocznik 2016</span>
+              </div>
+              <h3 class="yacht-card__title"><a href="./jacht/solina-22.html">Solina 22</a></h3>
+              <div class="yacht-specs">
+                <div><span>Długość</span><strong>6,75 m</strong></div>
+                <div><span>Koje</span><strong>4</strong></div>
+                <div><span>Żagle</span><strong>23,1 m²</strong></div>
+              </div>
+              <p class="yacht-card__desc">Zwrotny, szybki jacht dla pary lub 4-osobowej rodziny. Dwie koje podwójne, lodówka 12V, kabina WC, pełnolistwowy grot z lazy jackiem i ekonomiczna cena.</p>
+              <div class="yacht-tags"><span class="tag">Kaucja 500 zł</span></div>
+              <div class="yacht-card__foot">
+                <div class="yacht-card__price-line">
+                  <span class="yacht-card__price">od 170 zł <small>/ doba</small></span>
+                  <span style="font-size:12px;color:var(--ink-muted)">Kaucja 500 zł</span>
+                </div>
+                <div class="yacht-card__actions">
+                  <a class="btn btn--outline btn--sm" href="./jacht/solina-22.html">Karta jachtu</a>
+                  <a class="btn btn--primary btn--sm" href="./kontakt.html?jacht=solina-22">Rezerwuj</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div style="text-align:center;margin-top:34px">
+          <a href="./flota.html" class="btn btn--navy">Przejdź do pełnej floty (9 jachtów)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- RABATY 2026 DO 15% + SZYBKI SKOK DO KALKULATORA -->
+    <section class="section section--sand" aria-labelledby="promo-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">
+              <svg aria-hidden="true"><use href="#icon-sail"/></svg>
+              Przejrzysty cennik 2026
+            </span>
+            <h2 id="promo-title">Połącz rabaty aż do 15%</h2>
+            <p>W kalkulatorze wyceny w kilka sekund sprawdzisz dokładną cenę rejsu, wysokość 30% zadatku i kaucję zwrotną.</p>
+          </div>
+          <a href="./cennik.html" class="btn btn--primary">Otwórz cennik i kalkulator 2026</a>
+        </div>
+
+        <div class="promo-grid">
+          <article class="promo-tile">
+            <div class="promo-tile__pct">−5%</div>
+            <h3>Rezerwacja do 31 marca</h3>
+            <p>Wcześniejsze zamówienie terminu daje wybór najlepszych jachtów i niższą stawkę dobową.</p>
+          </article>
+          <article class="promo-tile">
+            <div class="promo-tile__pct">−5%</div>
+            <h3>Czarter 14 dni i więcej</h3>
+            <p>Dwa tygodnie pozwalają spokojnie przepłynąć zarówno północne Mamry, jak i Śniardwy.</p>
+          </article>
+          <article class="promo-tile">
+            <div class="promo-tile__pct">−5%</div>
+            <h3>Stały klient (&gt; 3 sezony)</h3>
+            <p>Doceniamy powracające załogi — rabat obowiązuje przy czarterach od 7 dni i łączy się z pozostałymi.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section class="section" id="faq" aria-labelledby="heading-faq">
+    <!-- YACHT PORT PIĘKNA GÓRA + REALNY KOKPIT Z KOŁEM STEROWYM -->
+    <section class="section section--white" aria-labelledby="home-port-title">
       <div class="container">
-        <div class="section-header">
+        <div class="port-showcase" style="margin-bottom:0">
+          <div class="port-photos">
+            <div class="port-photo-frame">
+              <img src="./assets/port-piekna-gora.webp" width="819" height="614" loading="lazy" alt="Yacht Port Piękna Góra koło Giżycka — baza LIK Czarter">
+            </div>
+            <div class="port-photo-frame">
+              <img src="./assets/hero-helm-ster.webp" width="1024" height="400" loading="lazy" alt="Słoneczny kokpit z kołem sterowym na jachcie LIK Czarter">
+            </div>
+          </div>
           <div>
-            <span class="section-eyebrow">
-              <svg width="16" height="16" aria-hidden="true"><use href="#icon-sail"/></svg>
-              Poradnik przed rejsem
+            <span class="eyebrow">
+              <svg aria-hidden="true"><use href="#icon-compass"/></svg>
+              Baza czarterowa · Piękna Góra 4C
             </span>
-            <h2 id="heading-faq">Najczęściej zadawane pytania</h2>
-            <p>Konkretne zasady rezerwacji, kaucji, odbioru jachtu i wyposażenia w LIK Czarter.</p>
-          </div>
-        </div>
-        <div class="faq-list" id="faq-list"></div>
-      </div>
-    </section>
-
-    <!-- FORMULARZ REZERWACJI I KONTAKT -->
-    <section class="section section--cream" id="kontakt" aria-labelledby="heading-kontakt">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-eyebrow">
-              <svg width="16" height="16" aria-hidden="true"><use href="#icon-anchor"/></svg>
-              Rezerwacja bezpośrednia bez pośredników
-            </span>
-            <h2 id="heading-kontakt">Zarezerwuj jacht lub zapytaj o termin</h2>
-            <p>Wypełnij formularz albo zadzwoń bezpośrednio do nas — sprawdzimy dostępność i przygotujemy wycenę z przysługującymi rabatami.</p>
-          </div>
-        </div>
-
-        <div class="contact-grid">
-          <div class="panel-card">
-            <form id="booking-form" class="form-grid" novalidate>
-              <div class="field">
-                <label for="form-name">Imię i nazwisko *</label>
-                <input id="form-name" type="text" required autocomplete="name" placeholder="np. Jan Kowalski">
-              </div>
-              <div class="field">
-                <label for="form-phone">Telefon kontaktowy *</label>
-                <input id="form-phone" type="tel" required autocomplete="tel" placeholder="+48 600 000 000">
-              </div>
-              <div class="field">
-                <label for="form-email">Adres e-mail *</label>
-                <input id="form-email" type="email" required autocomplete="email" placeholder="jan@przyklad.pl">
-              </div>
-              <div class="field">
-                <label for="form-yacht">Wybierz jacht</label>
-                <select id="form-yacht"></select>
-              </div>
-              <div class="field">
-                <label for="form-from">Data odbioru (sobota)</label>
-                <input id="form-from" type="date" min="2026-04-25" max="2026-10-15">
-              </div>
-              <div class="field">
-                <label for="form-to">Data zdania (sobota)</label>
-                <input id="form-to" type="date" min="2026-04-27" max="2026-10-20">
-              </div>
-              <div class="field form-full">
-                <label for="form-message">Dodatkowe pytania / liczba osób / prośba o sternika</label>
-                <textarea id="form-message" rows="3" placeholder="Podaj liczbę osób w załodze lub zapytaj o dobór jachtu..."></textarea>
-              </div>
-              <label class="form-consent form-full">
-                <input type="checkbox" required>
-                <span>Wyrażam zgodę na przetwarzanie danych osobowych w celu obsługi zapytania i rezerwacji czarteru w LIK Czarter Andrzej Wierzchowski.</span>
-              </label>
-              <div class="form-full" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
-                <button type="submit" class="btn btn--primary">Wyślij zapytanie o rezerwację</button>
-                <a class="btn btn--outline" href="tel:+48602736953">Zadzwoń: +48 602 736 953</a>
-              </div>
-              <div class="form-feedback form-full" id="form-feedback" role="status" aria-live="polite"></div>
-            </form>
-          </div>
-
-          <div class="panel-card">
-            <h3 style="margin:0 0 6px;font-family:var(--font-display);font-size:21px;color:var(--navy)">LIK Czarter Andrzej Wierzchowski</h3>
-            <p style="margin:0;font-size:14px;color:var(--ink-secondary)">Bezpośredni kontakt z armatorem — pomożemy dobrać jednostkę i zaplanować trasę po Mazurach.</p>
-
-            <div class="contact-card-list">
-              <div class="contact-row">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                <div>
-                  <strong>Telefon / rezerwacje</strong>
-                  <a href="tel:+48602736953" style="font-size:16px;font-weight:800;color:var(--navy)">+48 602 736 953</a>
-                </div>
-              </div>
-              <div class="contact-row">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
-                <div>
-                  <strong>E-mail</strong>
-                  <a href="mailto:biuro@lik-czarter.pl" style="font-weight:700;color:var(--navy)">biuro@lik-czarter.pl</a>
-                </div>
-              </div>
-              <div class="contact-row">
-                <svg width="18" height="18" style="color:var(--teal);flex-shrink:0" aria-hidden="true"><use href="#icon-anchor"/></svg>
-                <div>
-                  <strong>Port bazowy (odbiór i zdanie jachtów)</strong>
-                  Yacht Port Piękna Góra, Piękna Góra 4C, 11-500 Giżycko<br>
-                  <small style="color:var(--ink-muted)">woj. warmińsko-mazurskie · Odbiór: 16:00–19:00 · Zdanie: 9:00–12:00</small>
-                </div>
-              </div>
-              <div class="contact-row">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-                <div>
-                  <strong>Adres korespondencyjny i NIP</strong>
-                  ul. Polna 30, 11-612 Kruklanki · NIP: 8451112998
-                </div>
-              </div>
+            <h2 id="home-port-title" style="margin:10px 0 12px;font-family:var(--font-serif);font-size:clamp(1.8rem,3vw,2.5rem);font-weight:500;line-height:1.12;color:var(--navy)">Start z samego serca Wielkich Jezior</h2>
+            <p style="margin:0;color:var(--ink-secondary)">
+              Yacht Port Piękna Góra daje bezpośrednie wyjście na otwarte Kisajno bez stania w korkach kanałów — i równie szybki kurs na południe przez Giżycko ku Niegocinowi i Śniardwom.
+            </p>
+            <ul class="port-facts">
+              <li><svg aria-hidden="true"><use href="#icon-check"/></svg><span>Strzeżony parking, zaplecze sanitarne, sklepy i tawerny na miejscu.</span></li>
+              <li><svg aria-hidden="true"><use href="#icon-check"/></svg><span>Sobotnie odbiory 16:00–19:00, zdania 9:00–12:00.</span></li>
+            </ul>
+            <div style="display:flex;flex-wrap:wrap;gap:12px">
+              <a href="./port-i-trasy.html" class="btn btn--navy">Zobacz port i proponowane trasy</a>
+              <a href="./kontakt.html" class="btn btn--outline">Zapytaj o wolny termin</a>
             </div>
           </div>
         </div>
       </div>
     </section>
+  
   </main>
-
-  <!-- STOPKA MORSKA -->
+  
   <footer class="site-footer">
-    <svg class="footer-helm-watermark" aria-hidden="true"><use href="#icon-helm"/></svg>
-    <div class="container" style="position:relative;z-index:1">
+    <div class="container">
       <div class="footer-grid">
         <div>
-          <div class="footer-brand-box">
+          <a class="footer-brand-box" href="./index.html">
             <img src="./assets/logo-lik.webp" width="38" height="36" loading="lazy" alt="Logo LIK Czarter">
-            <strong style="font-family:var(--font-display);font-size:16px">LIK CZARTER</strong>
-          </div>
-          <p style="margin:0 0 12px;font-size:13.5px;line-height:1.6">
-            Rodzinny czarter jachtów żaglowych od 1996 roku w Yacht Port Piękna Góra koło Giżycka. Bezpośrednio od armatora, z ubezpieczeniem OC/AC/NW i serwisem na szlaku.
+            <strong style="font-family:var(--font-serif);font-size:17px">LIK Czarter</strong>
+          </a>
+          <p style="margin:0 0 12px;font-size:14px;line-height:1.65">
+            Rodzinny czarter jachtów żaglowych na Mazurach od 1996 roku. Własna flota 9 jednostek w Yacht Port Piękna Góra koło Giżycka, pełne ubezpieczenie OC/AC/NW i serwis na szlaku.
           </p>
-          <p style="margin:0;font-size:13px;color:#a3c2d0">LIK Czarter Andrzej Wierzchowski · NIP: 8451112998</p>
+          <p style="margin:0;font-size:13px;color:#a6c2d1">LIK Czarter Andrzej Wierzchowski · NIP: 8451112998</p>
         </div>
 
         <div>
-          <h3>Nasza flota</h3>
+          <h3>Flota jachtów</h3>
           <ul class="footer-links">
-            <li><a href="#flota" class="js-open-yacht" data-yacht="antila-30">Czarter Antila 30</a></li>
-            <li><a href="#flota" class="js-open-yacht" data-yacht="antila-27-familii">Czarter Antila 27 Familii</a></li>
-            <li><a href="#flota" class="js-open-yacht" data-yacht="sedna-26">Czarter Sedna 26</a></li>
-            <li><a href="#flota" class="js-open-yacht" data-yacht="aquantic-25t">Czarter Aquantic 25T</a></li>
-            <li><a href="#flota" class="js-open-yacht" data-yacht="phobos-25ex">Czarter Phobos 25EX</a></li>
+            <li><a href="./jacht/antila-30.html">Czarter Antila 30</a></li>
+            <li><a href="./jacht/antila-27-familii.html">Czarter Antila 27 Familii</a></li>
+            <li><a href="./jacht/sedna-26.html">Czarter Sedna 26</a></li>
+            <li><a href="./jacht/aquantic-25t.html">Czarter Aquantic 25T</a></li>
+            <li><a href="./jacht/phobos-25ex.html">Czarter Phobos 25EX</a></li>
           </ul>
         </div>
 
         <div>
           <h3>Więcej modeli</h3>
           <ul class="footer-links">
-            <li><a href="#flota" class="js-open-yacht" data-yacht="antila-24-4">Czarter Antila 24.4</a></li>
-            <li><a href="#flota" class="js-open-yacht" data-yacht="phobos-25">Czarter Phobos 25</a></li>
-            <li><a href="#flota" class="js-open-yacht" data-yacht="phobos-24-5">Czarter Phobos 24.5</a></li>
-            <li><a href="#flota" class="js-open-yacht" data-yacht="solina-22">Czarter Solina 22</a></li>
-            <li><a href="#cennik">Cennik czarteru 2026</a></li>
+            <li><a href="./jacht/antila-24-4.html">Czarter Antila 24.4</a></li>
+            <li><a href="./jacht/phobos-25.html">Czarter Phobos 25</a></li>
+            <li><a href="./jacht/phobos-24-5.html">Czarter Phobos 24.5</a></li>
+            <li><a href="./jacht/solina-22.html">Czarter Solina 22</a></li>
+            <li><a href="./flota.html">Wszystkie jachty (9)</a></li>
           </ul>
         </div>
 
@@ -754,32 +589,22 @@
           <ul class="footer-links">
             <li><a href="tel:+48602736953">+48 602 736 953</a></li>
             <li><a href="mailto:biuro@lik-czarter.pl">biuro@lik-czarter.pl</a></li>
-            <li><a href="#port">Yacht Port Piękna Góra 4C, Giżycko</a></li>
-            <li><a href="#trasy">Planer tras: Mamry i Śniardwy</a></li>
-            <li><a href="#faq">FAQ i warunki czarteru</a></li>
+            <li><a href="./cennik.html">Cennik 2026 i rabaty do 15%</a></li>
+            <li><a href="./port-i-trasy.html">Port Piękna Góra i trasy</a></li>
+            <li><a href="./o-nas.html">O armatorze (od 1996)</a></li>
+            <li><a href="./faq.html">FAQ i warunki czarteru</a></li>
+            <li><a href="./kontakt.html">Formularz rezerwacji</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>© 1996–2026 LIK Czarter Andrzej Wierzchowski · Czarter jachtów Mazury, Piękna Góra k. Giżycka</span>
-        <span>Sezon 2026 · Yacht Port Piękna Góra</span>
+        <span>© 1996–2026 LIK Czarter Andrzej Wierzchowski · Yacht Port Piękna Góra 4C, 11-500 Giżycko</span>
+        <span>Czarter jachtów Mazury · Bezpośrednio od armatora</span>
       </div>
     </div>
   </footer>
-
-  <!-- NATYWNY DIALOG SZCZEGÓŁÓW JACHTU -->
-  <dialog id="yacht-dialog" class="yacht-dialog" closedby="any" aria-labelledby="yacht-dialog-title">
-    <div class="dialog-header">
-      <h1 id="yacht-dialog-title">Szczegóły jachtu</h1>
-      <form method="dialog">
-        <button type="submit" class="btn btn--outline btn--sm" aria-label="Zamknij szczegóły jachtu">Zamknij ✕</button>
-      </form>
-    </div>
-    <div class="dialog-body" id="yacht-dialog-body"></div>
-  </dialog>
-
   <script src="./data/fleet.js"></script>
-  <script src="./app.js"></script>
+  <script src="./site.js"></script>
 </body>
 </html>

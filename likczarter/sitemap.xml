@@ -1,9 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://bohunek5.github.io/likczarter/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://bohunek5.github.io/likczarter/</loc><lastmod>2026-12-14</lastmod><priority>1.0</priority></url>
+  <url><loc>https://bohunek5.github.io/likczarter/flota.html</loc><lastmod>2026-12-14</lastmod><priority>0.95</priority></url>
+  <url><loc>https://bohunek5.github.io/likczarter/cennik.html</loc><lastmod>2026-12-14</lastmod><priority>0.95</priority></url>
+  <url><loc>https://bohunek5.github.io/likczarter/port-i-trasy.html</loc><lastmod>2026-12-14</lastmod><priority>0.85</priority></url>
+  <url><loc>https://bohunek5.github.io/likczarter/o-nas.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://bohunek5.github.io/likczarter/faq.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://bohunek5.github.io/likczarter/kontakt.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
+  <url><loc>https://bohunek5.github.io/likczarter/jacht/antila-30.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
+  <url><loc>https://bohunek5.github.io/likczarter/jacht/antila-27-familii.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
+  <url><loc>https://bohunek5.github.io/likczarter/jacht/sedna-26.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
+  <url><loc>https://bohunek5.github.io/likczarter/jacht/aquantic-25t.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
+  <url><loc>https://bohunek5.github.io/likczarter/jacht/phobos-25ex.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
+  <url><loc>https://bohunek5.github.io/likczarter/jacht/antila-24-4.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
+  <url><loc>https://bohunek5.github.io/likczarter/jacht/phobos-25.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
+  <url><loc>https://bohunek5.github.io/likczarter/jacht/phobos-24-5.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
+  <url><loc>https://bohunek5.github.io/likczarter/jacht/solina-22.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
 </urlset>
