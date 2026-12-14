@@ -60,7 +60,7 @@ window.LIK_DATA = {
       featured: true,
       badge: "Flagowy · 2023",
       deposit: 2000,
-      images: ["./assets/antila-30.webp", "./assets/antila-30-2.webp"],
+      images: ["./assets/antila-30-rufa.webp", "./assets/antila-30.webp", "./assets/antila-30-mesa.webp", "./assets/antila-30-2.webp"],
       shortDesc: "Flagowy jacht z 3 zamykanymi kabinami, dziobowym sterem strumieniowym, elektrycznym WC ze zbiornikiem 60 l, ciepłą wodą, ogrzewaniem Webasto i pełnym tentem.",
       fullDesc: "Nowoczesna konstrukcja stoczni Antila-Yachts o dynamicznej sylwetce i ergonomicznym kokpicie dla załogi do 10 osób. Płetwa sterowa na pawęży sprzężona z kołem sterowym pozwala wygodnie dobić do brzegu, a ster strumieniowy ułatwia manewry portowe w ciasnych przystaniach. Na pokładzie szprycbuda i bimini połączone tentem oraz instalacja ciepłej wody.",
       prices: [800, 680, 880, 750, 800, 880, 800, 650],
@@ -99,7 +99,7 @@ window.LIK_DATA = {
       featured: true,
       badge: "3 kabiny · Rodzinny",
       deposit: 1000,
-      images: ["./assets/antila-27.webp", "./assets/antila-27-2.webp"],
+      images: ["./assets/antila-27.webp", "./assets/antila-27-familii-mesa.webp", "./assets/antila-27-2.webp"],
       shortDesc: "Rodzinna wersja cenionej Antili 27 rozbudowana o 3 zamykane kabiny. Łączy szybkie, pewne żeglowanie z komfortem dla 8–10 osób i ogrzewaniem Webasto.",
       fullDesc: "Antila 27 Familii powstała na bazie sprawdzonego kadłuba Antili 27 i została doposażona w trzecią zamykaną kabinę. Nie straciła zwinności na żaglach, a zyskała wygodę dla większych rodzin i dwóch zaprzyjaźnionych załóg. Na pokładzie znajdziesz m.in. stolik w kokpicie, szprycbudę, tent, lodówkę 12V i ogrzewanie Webasto.",
       prices: [550, 450, 600, 500, 550, 600, 550, 400],
@@ -136,7 +136,7 @@ window.LIK_DATA = {
       featured: true,
       badge: "Obszerne wnętrze",
       deposit: 1000,
-      images: ["./assets/sedna-26.webp", "./assets/sedna-26-2.webp"],
+      images: ["./assets/sedna-26.webp", "./assets/sedna-26-mesa.webp", "./assets/sedna-26-2.webp"],
       shortDesc: "Wygodny, łatwy w prowadzeniu jacht turystyczny dla maksymalnie 7 osób. Wszystkie fały sprowadzone do kokpitu umożliwiają obsługę nawet w 2 osoby.",
       fullDesc: "Sedna 26 czerpie z udanej konstrukcji większej Sedny 30. Wyróżnia się przestronnym jak na ten metraż wnętrzem (1,80 m wysokości w kabinie), ogrzewaniem, lodówką oraz pełną instalacją 12V/230V. Dzięki fałom sprowadzonym do kokpitu, lazy jackowi i rolerowi foka świetnie sprawdza się na spokojnych rejsach rodzinnych.",
       prices: [420, 330, 480, 380, 420, 420, 350, 250],
@@ -172,7 +172,7 @@ window.LIK_DATA = {
       featured: true,
       badge: "Rocznik 2023 · 7,49 m",
       deposit: 1000,
-      images: ["./assets/aquantic-25t.webp", "./assets/aquantic-25t-2.webp"],
+      images: ["./assets/aquantic-25t.webp", "./assets/aquantic-25t-mesa.webp", "./assets/aquantic-25t-2.webp"],
       shortDesc: "Nowoczesny jacht z rocznika 2023 w klasie do 7,5 m. Płytkie zanurzenie 33 cm, wysokość 1,85 m w kabinie, ogrzewanie Webasto i stolik w kokpicie.",
       fullDesc: "Aquantic 25T to bardzo dobrze zagospodarowany jacht w popularnej klasie do 7,5 m długości kadłuba. Zapewnia dużo przestrzeni nad koją rufową, liczne jaskółki i szafki, lodówkę 12V, ogrzewanie olejowe Webasto oraz zamykaną kabinę WC. Niskie zanurzenie bez miecza (0,33 m) ułatwia cumowanie na dziko przy płytkich brzegach.",
       prices: [400, 310, 460, 350, 400, 400, 340, 230],
@@ -208,7 +208,7 @@ window.LIK_DATA = {
       featured: true,
       badge: "Rocznik 2022 · 7,49 m",
       deposit: 1000,
-      images: ["./assets/phobos-25ex.webp"],
+      images: ["./assets/phobos-25ex.webp", "./assets/phobos-25ex-mesa.webp"],
       shortDesc: "Jasny, nowoczesny jacht projektu Wojciecha Spisaka z zamykaną koją rufową, prysznicem i stolikiem w kokpicie oraz kadłubem 7,49 m.",
       fullDesc: "Phobos 25EX łączy nowoczesną, dobrze doświetloną linię kadłuba z wysoką statecznością i łatwym prowadzeniem. Pod pokładem oferuje 7 miejsc do spania (w tym zamykaną koję rufową), dobrze wyposażony kambuz z lodówką oraz kabinę WC. Szeroki kadłub i zanurzenie 34 cm sprawiają, że bez trudu podejdziesz rufą do brzegu.",
       prices: [400, 310, 460, 350, 400, 400, 340, 230],
@@ -243,7 +243,7 @@ window.LIK_DATA = {
       featured: false,
       badge: "Wysokość 1,88 m",
       deposit: 1000,
-      images: ["./assets/antila-24-4.webp", "./assets/antila-24-4-2.webp"],
+      images: ["./assets/antila-24-4.webp", "./assets/antila-24-4-mesa.webp", "./assets/antila-24-4-2.webp"],
       shortDesc: "Szybki, nowoczesny jacht z pełną wysokością stania 1,88 m, ogrzewaniem, TV i bardzo dobrą widocznością z kokpitu. Z łatwością obsługiwany nawet solo.",
       fullDesc: "Antila 24.4 to wybór dla żeglarzy szukających świetnych właściwości nautycznych przy zachowaniu wygody do 8 osób. Niska nadbudówka zapewnia czystą widoczność z obszernego kokpitu, a wszystkie liny sprowadzone są pod rękę sternika. W standardzie m.in. ogrzewanie, lodówka 12V, TV, radio i automatyczny prostownik.",
       prices: [400, 310, 460, 350, 400, 400, 340, 230],
@@ -279,7 +279,7 @@ window.LIK_DATA = {
       featured: false,
       badge: "Popularny · 8 osób",
       deposit: 1000,
-      images: ["./assets/phobos-25.webp"],
+      images: ["./assets/phobos-25.webp", "./assets/phobos-25-mesa.webp"],
       shortDesc: "Stabilny i szybki jacht turystyczny dla 8-osobowej załogi ze stolikiem i prysznicem w kokpicie, lodówką, kabiną WC i pełnym kambuzem.",
       fullDesc: "Sprawdzony mazurski klasyk stoczni Dalpol Yacht. Dzięki szerokości 2,86 m i płaskiemu dnu jest bardzo stateczny i pojemny, a kadłub 7,49 m z płytkim zanurzeniem 34 cm świetnie sprawdza się przy każdej przystani. Na pokładzie tent na bom, bramka do masztu, sztywny sztag z rolerem i prysznic w kokpicie.",
       prices: [400, 310, 460, 350, 400, 400, 340, 230],
@@ -314,7 +314,7 @@ window.LIK_DATA = {
       featured: false,
       badge: "Zwinny · 2021",
       deposit: 1000,
-      images: ["./assets/phobos-24-5.webp"],
+      images: ["./assets/phobos-24-5.webp", "./assets/phobos-24-5-mesa.webp"],
       shortDesc: "Zwinny, szybki jacht z rocznika 2021 o bardzo małym zanurzeniu 30 cm, dużym kokpicie z dobrą widocznością, ogrzewaniem i lodówką.",
       fullDesc: "Phobos 24.5 łączy sportowy charakter serii Phobos z wygodnym wnętrzem dla 6–8 osób (wysokość w kabinie 1,82 m). Dzięki fałom doprowadzonym do kokpitu spokojnie poprowadzą go dwie osoby. Wyposażony w ogrzewanie, lodówkę, kabinę WC, instalację 12V/230V i prostownik.",
       prices: [400, 310, 460, 350, 400, 400, 340, 230],
@@ -349,7 +349,7 @@ window.LIK_DATA = {
       featured: false,
       badge: "Idealny dla 2–4 osób",
       deposit: 500,
-      images: ["./assets/solina-22.webp", "./assets/solina-22-2.webp"],
+      images: ["./assets/solina-22.webp", "./assets/solina-22-mesa.webp", "./assets/solina-22-2.webp"],
       shortDesc: "Zwrotny, szybki jacht dla pary lub 4-osobowej rodziny. Dwie koje podwójne, lodówka 12V, kabina WC, pełnolistwowy grot z lazy jackiem i ekonomiczna cena.",
       fullDesc: "Solina 22 daje mnóstwo żeglarskiej frajdy przy niskich kosztach czarteru. Mimo kompaktowej długości 6,75 m oferuje dwie podwójne koje (dziobową i rufową), przestronną mesę, lodówkę 12V oraz osobną kabinę WC. Intuicyjne olinowanie sprowadzone do kokpitu, bramka do masztu i sztywny sztag z rolerem ułatwiają każdy manewr.",
       prices: [300, 220, 350, 250, 300, 300, 250, 170],
@@ -439,6 +439,125 @@ window.LIK_DATA = {
     {
       q: "Czy jachty są ubezpieczone i objęte serwisem na szlaku?",
       a: "Tak. Wszystkie jednostki mają pełne ubezpieczenie OC, AC i NW oraz wsparcie serwisu technicznego na szlaku Wielkich Jezior Mazurskich."
+    }
+  ],
+
+  weeks2026: [
+    { id: "w01", start: "2026-04-30", end: "2026-05-03", label: "30.04 – 03.05", days: 3, seasonIdx: 0, month: 5, tag: "Majówka" },
+    { id: "w02", start: "2026-05-02", end: "2026-05-09", label: "02.05 – 09.05", days: 7, seasonIdx: 1, month: 5 },
+    { id: "w03", start: "2026-05-09", end: "2026-05-16", label: "09.05 – 16.05", days: 7, seasonIdx: 1, month: 5 },
+    { id: "w04", start: "2026-05-16", end: "2026-05-23", label: "16.05 – 23.05", days: 7, seasonIdx: 1, month: 5 },
+    { id: "w05", start: "2026-05-23", end: "2026-05-30", label: "23.05 – 30.05", days: 7, seasonIdx: 1, month: 5 },
+    { id: "w06", start: "2026-06-03", end: "2026-06-07", label: "03.06 – 07.06", days: 4, seasonIdx: 2, month: 6, tag: "Boże Ciało" },
+    { id: "w07", start: "2026-06-06", end: "2026-06-13", label: "06.06 – 13.06", days: 7, seasonIdx: 3, month: 6 },
+    { id: "w08", start: "2026-06-13", end: "2026-06-20", label: "13.06 – 20.06", days: 7, seasonIdx: 3, month: 6 },
+    { id: "w09", start: "2026-06-20", end: "2026-06-27", label: "20.06 – 27.06", days: 7, seasonIdx: 3, month: 6 },
+    { id: "w10", start: "2026-06-27", end: "2026-07-04", label: "27.06 – 04.07", days: 7, seasonIdx: 4, month: 6, tag: "Początek lata" },
+    { id: "w11", start: "2026-07-04", end: "2026-07-11", label: "04.07 – 11.07", days: 7, seasonIdx: 4, month: 7 },
+    { id: "w12", start: "2026-07-11", end: "2026-07-18", label: "11.07 – 18.07", days: 7, seasonIdx: 5, month: 7, tag: "Szczyt sezonu" },
+    { id: "w13", start: "2026-07-18", end: "2026-07-25", label: "18.07 – 25.07", days: 7, seasonIdx: 5, month: 7, tag: "Szczyt sezonu" },
+    { id: "w14", start: "2026-07-25", end: "2026-08-01", label: "25.07 – 01.08", days: 7, seasonIdx: 5, month: 7, tag: "Szczyt sezonu" },
+    { id: "w15", start: "2026-08-01", end: "2026-08-08", label: "01.08 – 08.08", days: 7, seasonIdx: 5, month: 8, tag: "Szczyt sezonu" },
+    { id: "w16", start: "2026-08-08", end: "2026-08-15", label: "08.08 – 15.08", days: 7, seasonIdx: 5, month: 8, tag: "Szczyt sezonu" },
+    { id: "w17", start: "2026-08-15", end: "2026-08-22", label: "15.08 – 22.08", days: 7, seasonIdx: 5, month: 8, tag: "Szczyt sezonu" },
+    { id: "w18", start: "2026-08-22", end: "2026-08-29", label: "22.08 – 29.08", days: 7, seasonIdx: 6, month: 8 },
+    { id: "w19", start: "2026-08-29", end: "2026-09-05", label: "29.08 – 05.09", days: 7, seasonIdx: 7, month: 9, tag: "Tani wrzesień" },
+    { id: "w20", start: "2026-09-05", end: "2026-09-12", label: "05.09 – 12.09", days: 7, seasonIdx: 7, month: 9, tag: "Babie lato" },
+    { id: "w21", start: "2026-09-12", end: "2026-09-19", label: "12.09 – 19.09", days: 7, seasonIdx: 7, month: 9, tag: "Babie lato" },
+    { id: "w22", start: "2026-09-19", end: "2026-09-26", label: "19.09 – 26.09", days: 7, seasonIdx: 7, month: 9, tag: "Babie lato" }
+  ],
+
+  ports: [
+    {
+      id: "piekna-gora",
+      name: "Yacht Port Piękna Góra",
+      lake: "Jezioro Kisajno · Port bazowy",
+      distance: "Start 0 Mm",
+      image: "./assets/port-piekna-gora.webp",
+      summary: "Port macierzysty LIK Czarter k. Giżycka — strzeżony parking, sanitariaty, sklepy, tawerny i wyjście wprost na Kisajno."
+    },
+    {
+      id: "ekomarina-gizycko",
+      name: "Ekomarina Giżycko",
+      lake: "Jezioro Niegocin · 15 min kanałem",
+      distance: "ok. 3 km",
+      image: "./assets/mazury-marina.webp",
+      summary: "Nowoczesny port jachtowy w centrum Giżycka z zapleczem technicznym, stacją paliw i pełnym serwisem portowym."
+    },
+    {
+      id: "kanal-gizycki",
+      name: "Kanał Giżycki i Niegocin",
+      lake: "Brama na południe Mazur",
+      distance: "ok. 4 km",
+      image: "./assets/mazury-gizycko.webp",
+      summary: "Historyczny most obrotowy i wyjście na szerokie wody Niegocina w kierunku Mikołajek i Śniardw."
+    },
+    {
+      id: "sztynort-mamry",
+      name: "Sztynort i Wielkie Mamry",
+      lake: "Północny szlak WJM",
+      distance: "ok. 18 km",
+      image: "./assets/mazury-water.webp",
+      summary: "Rozległe akweny z czystym wiatrem, cichymi zatokami oraz legendarnym portem żeglarskim w Sztynorcie."
+    },
+    {
+      id: "twierdza-boyen",
+      name: "Twierdza Boyen i brzeg Kisajna",
+      lake: "Giżycko · Między Kisajnem a Niegocinem",
+      distance: "ok. 3,5 km",
+      image: "./assets/mazury-boyen.webp",
+      summary: "XIX-wieczna twierdza położona kwadrans spacerem od kanału — idealny cel pierwszego popołudnia rejsu."
+    }
+  ],
+
+  offers2026: [
+    {
+      id: "first-minute",
+      badge: "−5%",
+      title: "First Minute 2026 (−5%)",
+      subtitle: "Rezerwacja do 31 marca 2026",
+      detail: "Niższa stawka dobowa oraz pełny wybór terminów w szczycie sezonu — łączy się z innymi rabatami aż do −15%.",
+      image: "./assets/antila-30-rufa.webp",
+      yachtId: "antila-30",
+      seasonIdx: 5,
+      days: 7,
+      ctaLabel: "Sprawdź Antilę 30"
+    },
+    {
+      id: "two-weeks",
+      badge: "DO −15%",
+      title: "Dwa tygodnie na Mazurach (−5% do −15%)",
+      subtitle: "Czarter 14 dni i więcej",
+      detail: "Dwa tygodnie pozwalają bez pośpiechu opłynąć zarówno północne Mamry, jak i południowe Śniardwy. Zniżka −5% sumuje się do −15%.",
+      image: "./assets/antila-27.webp",
+      yachtId: "antila-27-familii",
+      seasonIdx: 5,
+      days: 14,
+      ctaLabel: "Wycena 14 dni"
+    },
+    {
+      id: "webasto-spring",
+      badge: "OD 220 ZŁ",
+      title: "Wiosna i Czerwiec z Webasto (od 220 zł/doba)",
+      subtitle: "Ciepłe kabiny i puste bindugi",
+      detail: "Jachty z ogrzewaniem olejowym Webasto (Antila 30, Antila 27 Familii, Aquantic 25T, Sedna 26, Antila 24.4, Phobos 24.5) zapewniają komfort nawet w chłodniejsze noce.",
+      image: "./assets/aquantic-25t.webp",
+      yachtId: "aquantic-25t",
+      seasonIdx: 1,
+      days: 7,
+      ctaLabel: "Zobacz Aquantic 25T"
+    },
+    {
+      id: "september-lake",
+      badge: "OD 170 ZŁ",
+      title: "Wrzesień / Babie Lato (od 170 zł/doba)",
+      subtitle: "29.08 – 30.09 · Najniższe stawki 2026",
+      detail: "Solina 22 od 170 zł/doba, Phobos 24.5 / 25 / 25EX / Aquantic 25T / Antila 24.4 od 230 zł/doba, Sedna 26 od 250 zł/doba.",
+      image: "./assets/solina-22.webp",
+      yachtId: "solina-22",
+      seasonIdx: 7,
+      days: 7,
+      ctaLabel: "Zobacz Solinę 22"
     }
   ]
 };
