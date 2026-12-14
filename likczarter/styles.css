@@ -369,7 +369,7 @@ html[data-theme="dark"] .brand__logo {
   color: var(--accent-ink);
 }
 
-.main-nav__cta {
+.main-nav a.main-nav__cta {
   display: none;
 }
 
@@ -1740,7 +1740,7 @@ dialog.yacht-dialog::backdrop {
     border-bottom: 1px solid var(--border);
     border-radius: 0;
   }
-  .main-nav.is-open .main-nav__cta {
+  .main-nav.is-open a.main-nav__cta {
     display: inline-flex;
     margin-top: 12px;
     width: 100%;
@@ -1749,7 +1749,7 @@ dialog.yacht-dialog::backdrop {
     border-bottom: 0;
     border-radius: var(--radius-pill);
   }
-  .main-nav.is-open .main-nav__cta:hover {
+  .main-nav.is-open a.main-nav__cta:hover {
     background: var(--accent-hover);
     color: var(--accent-ink);
   }
