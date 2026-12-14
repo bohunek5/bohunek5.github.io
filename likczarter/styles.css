@@ -1,0 +1,1837 @@
+/* ==========================================================================
+   LIK CZARTER — Jasny Styl Żeglarski Premium (Mazury · Koła Sterowe · Światło)
+   Paleta inspirowana słoneczną wodą i płótnem żaglowym (wibe Dziki Harsz × Mundi)
+   Zgodność: Modern Web Guidance (color-scheme, :has, dialog:modal overscroll,
+             :focus-visible, compositor motion, prefers-reduced-motion)
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+:root {
+  /* Jasna, słoneczna paleta żeglarska: płótno żaglowe + piasek + mosiądz + morski granat */
+  --bg: #f8f7f2;
+  --bg-oklch: oklch(0.975 0.008 92);
+  --cream: #f0ece2;
+  --surface: #ffffff;
+  --surface-alt: #f4f1e8;
+  --surface-sky: #ebf4fa;
+  --surface-elevated: #ffffff;
+  --border: #ddd7c8;
+  --border-strong: #c4bba6;
+
+  --navy: #003349;
+  --navy-mid: #0b5678;
+  --navy-soft: #e6f1f6;
+  --teal: #0c7490;
+  --teal-soft: #e2f3f7;
+
+  /* Ciepły mosiądz i żeglarski bursztyn */
+  --brass: #b77d49;
+  --brass-deep: #8f5c2e;
+  --brass-soft: #f7eedc;
+  --accent: #c97a16;
+  --accent-hover: #a8620c;
+  --accent-ink: #ffffff;
+  --accent-soft: #fbf1d8;
+
+  --ink: #07293a;
+  --ink-secondary: #395564;
+  --ink-muted: #587280;
+  --focus: #0b5678;
+
+  --shadow-sm: 0 2px 10px rgba(0, 51, 73, 0.055);
+  --shadow-md: 0 12px 30px rgba(0, 51, 73, 0.09);
+  --shadow-lg: 0 20px 48px rgba(0, 51, 73, 0.13);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --font-sans: "Segoe UI", "Inter", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+  --container: 1240px;
+}
+
+html[data-theme="dark"] {
+  --bg: #092130;
+  --bg-oklch: oklch(0.22 0.035 230);
+  --cream: #0f2c3e;
+  --surface: #113044;
+  --surface-alt: #163950;
+  --surface-sky: #153b52;
+  --surface-elevated: #173c53;
+  --border: #28516b;
+  --border-strong: #396b8a;
+
+  --navy: #f3efe4;
+  --navy-mid: #8fd0ef;
+  --navy-soft: #1a445d;
+  --teal: #49c6e5;
+  --teal-soft: #123e54;
+
+  --brass: #e4b679;
+  --brass-deep: #f0ca96;
+  --brass-soft: rgba(228, 182, 121, 0.15);
+  --accent: #e59a28;
+  --accent-hover: #f3ae42;
+  --accent-ink: #08202e;
+  --accent-soft: rgba(229, 154, 40, 0.18);
+
+  --ink: #f3f1ea;
+  --ink-secondary: #c9dce6;
+  --ink-muted: #98b8c9;
+  --focus: #f3ca82;
+
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.34);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.48);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+  background-color: var(--bg);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 10px;
+  z-index: 999;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+.skip-link:focus { left: 14px; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding-inline: clamp(16px, 3vw, 28px);
+}
+
+/* ==========================================================================
+   1. JASNY PASEK KONTAKTOWY + NAGŁÓWEK Z OBRACAJĄCYM SIĘ KOŁEM STEROWYM
+   ========================================================================== */
+.topbar {
+  background: var(--cream);
+  color: var(--ink-secondary);
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 18px;
+  min-height: 40px;
+  padding-block: 6px;
+}
+
+.topbar__left,
+.topbar__right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.topbar__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--brass);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.topbar__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--navy);
+  font-weight: 700;
+  transition: color 160ms ease-out;
+}
+.topbar__link:hover { color: var(--brass-deep); }
+
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--navy);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease-out, border-color 160ms ease-out;
+}
+.theme-btn:hover {
+  background: var(--navy-soft);
+  border-color: var(--navy-mid);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 3px 18px rgba(0, 51, 73, 0.05);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 78px;
+  padding-block: 8px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* Znak żeglarski: oryginalne logo LIK + obracające się mosiężne koło sterowe (wibe Dziki Harsz) */
+.brand__emblem {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+}
+
+.brand__wheel {
+  position: absolute;
+  inset: -6px;
+  width: calc(100% + 12px);
+  height: calc(100% + 12px);
+  color: var(--brass);
+  opacity: 0.68;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .brand__wheel {
+    animation: lik-helm-spin 42s linear infinite;
+  }
+}
+
+@keyframes lik-helm-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.brand__logo {
+  position: relative;
+  z-index: 1;
+  width: 44px;
+  height: 42px;
+  object-fit: contain;
+  transition: filter 200ms ease-out;
+}
+
+html[data-theme="dark"] .brand__logo {
+  filter: brightness(0) invert(1) opacity(0.95);
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand__name {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--navy);
+}
+
+.brand__sub {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--brass-deep);
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.main-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 13px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+
+.main-nav a:hover {
+  background: var(--navy-soft);
+  color: var(--navy);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mobile-menu-btn,
+.mobile-call-btn {
+  display: none;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.mobile-call-btn {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.main-nav__cta {
+  display: none;
+}
+
+/* ==========================================================================
+   2. PRZYCISKI + ŻEGLARSKIE SEPARATORY Z LINĄ I KOŁEM STEROWYM
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 21px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: transform 140ms ease-out, background-color 160ms ease-out, border-color 160ms ease-out, box-shadow 160ms ease-out;
+}
+.btn:active { transform: scale(0.98); }
+
+.btn--primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 4px 14px rgba(183, 125, 73, 0.32);
+}
+.btn--primary:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 6px 20px rgba(183, 125, 73, 0.42);
+}
+
+.btn--navy {
+  background: #003349;
+  color: #ffffff;
+}
+.btn--navy:hover { background: #0b5678; }
+html[data-theme="dark"] .btn--navy { background: #1e5c7c; color: #ffffff; }
+
+.btn--outline {
+  background: var(--surface);
+  color: var(--navy);
+  border-color: var(--border-strong);
+}
+.btn--outline:hover {
+  background: var(--navy-soft);
+  border-color: var(--navy-mid);
+}
+
+.btn--sm {
+  min-height: 40px;
+  padding: 8px 15px;
+  font-size: 13px;
+}
+
+/* Separator żeglarski: pleciona lina + mosiężne koło sterowe pośrodku */
+.nautical-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 0 auto;
+  padding-block: 18px;
+  max-width: 580px;
+  color: var(--brass);
+}
+
+.nautical-divider::before,
+.nautical-divider::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--brass) 62%, transparent) 0 10px,
+    transparent 10px 15px
+  );
+  border-radius: 2px;
+}
+
+.nautical-divider svg {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   3. JASNY, SŁONECZNY HERO Z ŁAGODNYM PRZEJŚCIEM W PŁÓTNO (#f8f7f2)
+   ========================================================================== */
+.hero {
+  position: relative;
+  color: #ffffff;
+  background: #d9eaf5;
+  padding-bottom: 72px;
+  overflow: hidden;
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+/* Lekki, słoneczny filtr: chroni czytelność białego tekstu po lewej, ale NIE ściemnia nieba ani masztów,
+   a na dole płynnie rozpływa się w jasne płótno żaglowe (#f8f7f2) jak na Dzikim Harszu! */
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(95deg, rgba(0, 40, 62, 0.85) 0%, rgba(0, 51, 73, 0.60) 48%, rgba(0, 51, 73, 0.12) 86%),
+    linear-gradient(0deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 78%, transparent) 10%, transparent 34%);
+}
+
+/* Dekoracyjny znak wodny dużego koła sterowego na prawym skraju Hero */
+.hero__helm-watermark {
+  position: absolute;
+  right: 3%;
+  top: 46%;
+  transform: translateY(-50%);
+  width: clamp(240px, 24vw, 340px);
+  height: clamp(240px, 24vw, 340px);
+  color: rgba(255, 248, 224, 0.34);
+  filter: drop-shadow(0 4px 18px rgba(0, 36, 56, 0.42));
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__helm-watermark {
+    animation: lik-helm-watermark 75s linear infinite;
+  }
+}
+
+@keyframes lik-helm-watermark {
+  from { transform: translateY(-50%) rotate(0deg); }
+  to   { transform: translateY(-50%) rotate(360deg); }
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(44px, 5.5vw, 72px) clamp(56px, 6vw, 82px);
+  max-width: 740px;
+}
+
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(248, 247, 242, 0.92);
+  border: 1px solid rgba(183, 125, 73, 0.5);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #003349;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 16px rgba(0, 35, 52, 0.16);
+}
+
+.hero h1 {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-shadow: 0 2px 18px rgba(0, 32, 48, 0.45);
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: #fde4b4;
+}
+
+.hero__lead {
+  margin: 0 0 22px;
+  max-width: 56ch;
+  font-size: clamp(1rem, 1.45vw, 1.14rem);
+  color: #f6f8fa;
+  text-shadow: 0 1px 10px rgba(0, 30, 46, 0.5);
+  line-height: 1.55;
+}
+
+.hero__quick-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.hero__quick-stats span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 44, 66, 0.56);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+/* Pływający pasek wyszukiwarki nad krawędzią Hero */
+.finder-wrap {
+  position: relative;
+  z-index: 10;
+  margin-top: -54px;
+}
+
+.finder-bar {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr 1fr auto;
+  align-items: end;
+  gap: 14px;
+  padding: 18px 22px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-elevated);
+  border: 1.5px solid var(--border);
+  border-top: 3px solid var(--brass);
+  box-shadow: var(--shadow-lg);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field label {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.field select,
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="tel"],
+.field input[type="date"],
+.field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  transition: border-color 150ms ease-out;
+}
+
+.field select:hover,
+.field input:hover,
+.field textarea:hover { border-color: var(--navy-mid); }
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 3px 4px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+}
+
+.stepper button {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--navy);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.stepper button:hover { background: var(--navy-soft); border-color: var(--navy-mid); }
+
+.stepper__val {
+  font-size: 14px;
+  font-weight: 700;
+  padding-inline: 8px;
+  color: var(--navy);
+}
+
+/* ==========================================================================
+   4. PASMO PODRÓŻY ŻEGLARSKIEJ 01 → 02 → 03 → 04 (WIBE DZIKI HARSZ!)
+   ========================================================================== */
+.journey-strip {
+  margin-top: 28px;
+  padding: 24px 26px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.journey-strip__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.journey-strip__eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.journey-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.journey-step {
+  position: relative;
+  padding-top: 4px;
+}
+
+.journey-step__top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.journey-step__icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: var(--surface-sky);
+  border: 1.5px solid color-mix(in srgb, var(--brass) 40%, var(--border));
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 200ms ease-out, border-color 200ms ease-out, background-color 200ms ease-out;
+}
+
+.journey-step.is-active .journey-step__icon {
+  background: var(--brass-soft);
+  border-color: var(--brass);
+  transform: translateY(-2px);
+}
+
+.journey-step__line {
+  flex: 1;
+  height: 2px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.journey-step__line > span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--navy-mid);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 420ms ease-out;
+}
+
+.journey-step.is-done .journey-step__line > span,
+.journey-step.is-active .journey-step__line > span {
+  transform: scaleX(1);
+}
+
+.journey-step__num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 220ms ease-out, color 220ms ease-out, border-color 220ms ease-out;
+}
+
+.journey-step.is-active .journey-step__num {
+  background: #003349;
+  border-color: #003349;
+  color: #ffffff;
+}
+html[data-theme="dark"] .journey-step.is-active .journey-step__num {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #08202e;
+}
+
+.journey-step strong {
+  display: block;
+  font-size: 15px;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.journey-step small {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.journey-strip__foot {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.journey-pause-btn {
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  min-height: 40px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+}
+.journey-pause-btn:hover { background: var(--navy-soft); }
+
+/* ==========================================================================
+   5. SEKCJE, PORTAL FLOTY I JASNY PRAWY PANEL (RABATY + PORT PIĘKNA GÓRA)
+   ========================================================================== */
+.section {
+  position: relative;
+  padding-block: clamp(42px, 5vw, 68px);
+}
+
+.section--cream {
+  background: var(--cream);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brass-deep);
+  margin-bottom: 6px;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.9vw, 2.3rem);
+  line-height: 1.15;
+  color: var(--navy);
+}
+
+.section-header p {
+  margin: 6px 0 0;
+  color: var(--ink-secondary);
+  max-width: 62ch;
+}
+
+.portal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 28px;
+  align-items: start;
+}
+
+.panel-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(18px, 2.4vw, 26px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Wyróżniona galeria główna floty */
+.featured-stage {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #dcebf4;
+  margin-bottom: 12px;
+}
+
+.featured-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.featured-stage__overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 20px;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 38, 56, 0.8) 100%);
+  color: #ffffff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.featured-stage__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  font-weight: 700;
+}
+
+.featured-stage__meta {
+  font-size: 13px;
+  color: #e6f2fa;
+  margin-top: 3px;
+}
+
+.featured-thumbs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.thumb-btn {
+  padding: 0;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface-alt);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 150ms ease-out, transform 140ms ease-out;
+}
+.thumb-btn:hover { transform: translateY(-2px); border-color: var(--navy-mid); }
+.thumb-btn[aria-current="true"] { border-color: var(--brass); box-shadow: 0 0 0 2px var(--brass-soft); }
+
+.thumb-btn img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+
+.thumb-btn__label {
+  display: block;
+  padding: 6px 8px 2px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.thumb-btn__price {
+  display: block;
+  padding: 0 8px 6px;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+/* Filtry floty i siatka 9 jachtów */
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 16px;
+}
+
+.chip {
+  min-height: 40px;
+  padding: 7px 15px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
+}
+.chip:hover { border-color: var(--navy-mid); color: var(--navy); }
+.chip[aria-pressed="true"] {
+  background: #003349;
+  border-color: #003349;
+  color: #ffffff;
+}
+html[data-theme="dark"] .chip[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #08202e;
+}
+
+.fleet-status {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 14px;
+}
+
+.fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.yacht-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out, border-color 180ms ease-out;
+}
+.yacht-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--brass);
+  box-shadow: var(--shadow-md);
+}
+
+.yacht-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #dcebf4;
+  overflow: hidden;
+}
+
+.yacht-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 280ms ease-out;
+}
+.yacht-card:hover .yacht-card__media img { transform: scale(1.03); }
+
+.yacht-card__badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(248, 247, 242, 0.94);
+  color: #003349;
+  border: 1px solid rgba(0, 51, 73, 0.14);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.yacht-card__price-tag {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(0, 35, 52, 0.24);
+}
+
+.yacht-card__body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+}
+
+.yacht-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.yacht-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.yacht-card__year {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--brass-deep);
+}
+
+.yacht-specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-size: 12px;
+}
+
+.yacht-specs div { display: flex; flex-direction: column; }
+.yacht-specs span { font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted); }
+.yacht-specs strong { color: var(--navy); font-size: 13px; }
+
+.yacht-card__desc {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.yacht-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag {
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--surface-sky);
+  border: 1px solid color-mix(in srgb, var(--navy-mid) 22%, transparent);
+  color: var(--navy-mid);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.yacht-card__actions {
+  margin-top: auto;
+  padding-top: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* Prawy panel: jasne żeglarskie kafle (bez ciężkiego ciemnego bloku!) */
+.rail-sticky {
+  position: sticky;
+  top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.rail-title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rail-sub {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.discount-meter {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 18px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--brass-soft) 0%, var(--surface-sky) 100%);
+  border: 1.5px solid color-mix(in srgb, var(--brass) 55%, var(--border));
+  color: var(--navy);
+  margin-bottom: 14px;
+}
+
+.discount-meter__watermark {
+  position: absolute;
+  right: -14px;
+  bottom: -18px;
+  width: 78px;
+  height: 78px;
+  color: var(--brass);
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+.discount-meter__val {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--brass-deep);
+  line-height: 1;
+}
+
+.discount-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: border-color 150ms ease-out;
+}
+.discount-check:hover { border-color: var(--brass); }
+.discount-check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
+.discount-check strong { display: block; font-size: 13.5px; color: var(--navy); }
+.discount-check small { font-size: 12px; color: var(--ink-muted); }
+
+.port-photo {
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 14px;
+}
+.port-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.port-list {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+.port-list li { display: flex; align-items: flex-start; gap: 8px; }
+.port-list svg { color: var(--teal); flex-shrink: 0; margin-top: 2px; }
+
+/* ==========================================================================
+   6. CENNIK 2026 + JASNY DZIENNIK POKŁADOWY KALKULATORA
+   ========================================================================== */
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.calc-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* Jasna karta wyceny w stylu dziennika kapitańskiego (biało-kremowa + mosiężna rama + znak wodny steru) */
+.calc-summary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(155deg, var(--surface) 0%, var(--surface-sky) 100%);
+  color: var(--ink);
+  border: 1.5px solid color-mix(in srgb, var(--brass) 60%, var(--border));
+  border-top: 4px solid var(--brass);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-md);
+}
+
+.calc-summary__watermark {
+  position: absolute;
+  right: -28px;
+  top: -26px;
+  width: 148px;
+  height: 148px;
+  color: var(--brass);
+  opacity: 0.11;
+  pointer-events: none;
+}
+
+.calc-summary__label {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brass-deep);
+  font-weight: 800;
+}
+
+.calc-summary__total {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.2vw, 2.65rem);
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.08;
+}
+
+.calc-rows {
+  list-style: none;
+  margin: 4px 0;
+  padding: 12px 0;
+  border-top: 1px dashed var(--border-strong);
+  border-bottom: 1px dashed var(--border-strong);
+  display: grid;
+  gap: 7px;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+
+.calc-rows li { display: flex; justify-content: space-between; gap: 12px; }
+.calc-rows strong { color: var(--navy); }
+
+.table-swipe-hint {
+  display: none;
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--brass-deep);
+}
+
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 780px;
+  font-size: 14px;
+}
+
+.price-table th,
+.price-table td {
+  padding: 12px 12px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Jasny morski nagłówek tabeli zamiast ciężkiej czarnej belki */
+.price-table thead th {
+  background: var(--surface-sky);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 800;
+  border-bottom: 2px solid var(--brass);
+  white-space: nowrap;
+}
+
+.price-table th:first-child,
+.price-table td:first-child {
+  text-align: left;
+  padding-left: 16px;
+  font-weight: 700;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--surface);
+  color: var(--navy);
+  box-shadow: 4px 0 10px -6px rgba(0, 51, 73, 0.22);
+}
+
+.price-table td:first-child .js-open-yacht {
+  min-height: 40px;
+  padding: 4px 0;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 5px;
+  text-align: left;
+}
+
+.price-table thead th:first-child {
+  background: var(--surface-sky);
+  color: var(--navy);
+}
+
+.price-table tbody tr:hover td { background: var(--surface-alt); }
+.price-table .is-col-active {
+  background: var(--accent-soft) !important;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.table-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.note-box {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+.note-box strong { display: block; color: var(--navy); margin-bottom: 4px; }
+
+/* ==========================================================================
+   7. BANER TEKOWEGO KOKPITU Z KOŁEM STEROWYM + TRASY + DLACZEGO LIK CZARTER
+   ========================================================================== */
+.helm-feature {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 28px;
+  margin-bottom: 30px;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.helm-feature__media {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--border);
+}
+.helm-feature__media img { width: 100%; height: 100%; object-fit: cover; }
+
+.helm-feature h3 {
+  margin: 6px 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+  line-height: 1.2;
+  color: var(--navy);
+}
+
+.helm-feature p {
+  margin: 0 0 16px;
+  color: var(--ink-secondary);
+  max-width: 54ch;
+}
+
+.route-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+
+.route-stops {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.stop-card {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+
+.stop-card__day {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--brass);
+  color: var(--brass-deep);
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.stop-card h3 { margin: 0 0 6px; font-size: 15px; color: var(--navy); }
+.stop-card p { margin: 0; font-size: 13px; color: var(--ink-secondary); }
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.benefit-card {
+  padding: 22px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.benefit-card__icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--brass-soft);
+  border: 1px solid color-mix(in srgb, var(--brass) 45%, transparent);
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.benefit-card h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: 18px; color: var(--navy); }
+.benefit-card p { margin: 0; font-size: 14px; color: var(--ink-secondary); }
+
+/* ==========================================================================
+   8. FAQ (<details>) + FORMULARZ + NATYWNY <dialog>
+   ========================================================================== */
+.faq-list { display: grid; gap: 10px; max-width: 920px; }
+
+.faq-item {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.faq-item summary {
+  list-style: none;
+  padding: 16px 20px;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "+";
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--brass-deep);
+  flex-shrink: 0;
+  transition: transform 180ms ease-out;
+}
+.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-item__body { padding: 0 20px 18px; font-size: 14.5px; color: var(--ink-secondary); max-width: 72ch; }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.form-full { grid-column: 1 / -1; }
+
+.form-consent { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--ink-secondary); }
+.form-consent input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent); flex-shrink: 0; }
+
+.form-feedback {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--surface-sky);
+  border: 1px solid var(--teal);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  display: none;
+}
+.form-feedback.is-visible { display: block; }
+
+.contact-card-list { display: grid; gap: 12px; margin-top: 16px; }
+.contact-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-size: 14px;
+}
+.contact-row strong { display: block; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); }
+
+/* Natywny <dialog> (Modern Web Guidance) */
+dialog.yacht-dialog {
+  width: min(820px, calc(100vw - 24px));
+  max-width: 100%;
+  max-height: min(90dvh, 840px);
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: 1.5px solid var(--brass);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+}
+dialog.yacht-dialog:modal { overscroll-behavior: contain; }
+dialog.yacht-dialog::backdrop {
+  background: rgba(0, 32, 48, 0.62);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.dialog-header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.dialog-header h1 { margin: 0; font-family: var(--font-display); font-size: clamp(1.15rem, 2.2vw, 1.55rem); color: var(--navy); min-width: 0; }
+.dialog-body {
+  padding: 18px 20px 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.dialog-body > * { min-width: 0; }
+.dialog-gallery { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; }
+.dialog-gallery__main { width: 100%; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; background: #dcebf4; }
+.dialog-gallery__main img { width: 100%; height: 100%; object-fit: cover; }
+.dialog-gallery__thumbs { display: flex; flex-wrap: wrap; gap: 8px; }
+.dialog-gallery__thumbs button { padding: 0; width: 92px; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; border: 2px solid var(--border); cursor: pointer; }
+.dialog-gallery__thumbs button.is-active { border-color: var(--brass); }
+.dialog-gallery__thumbs img { width: 100%; height: 100%; object-fit: cover; }
+.dialog-specs-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.dialog-spec { padding: 10px 12px; border-radius: 10px; background: var(--surface-alt); border: 1px solid var(--border); }
+.dialog-spec span { display: block; font-size: 11px; color: var(--ink-muted); text-transform: uppercase; }
+.dialog-spec strong { font-size: 14px; color: var(--navy); }
+.equip-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; font-size: 14px; color: var(--ink-secondary); }
+.equip-list li::before { content: "✓ "; color: var(--teal); font-weight: 800; }
+
+/* ==========================================================================
+   9. STOPKA MORSKA (jak w Dziki Harsz #062b3c z jasnym znakiem LIK)
+   ========================================================================== */
+.site-footer {
+  position: relative;
+  overflow: hidden;
+  background: #062b3c;
+  color: #d8e7ee;
+  padding: 50px 0 28px;
+  border-top: 3px solid var(--brass);
+}
+
+.footer-helm-watermark {
+  position: absolute;
+  right: -60px;
+  bottom: -70px;
+  width: 280px;
+  height: 280px;
+  color: rgba(240, 202, 150, 0.08);
+  pointer-events: none;
+}
+
+.footer-brand-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #f8f7f2;
+  color: #003349;
+  margin-bottom: 14px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr 1.1fr;
+  gap: 28px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.footer-grid h3 {
+  margin: 0 0 12px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #f0ca96;
+}
+
+.footer-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: 14px; }
+.footer-links a:hover { color: #ffffff; text-decoration: underline; }
+
+.footer-bottom {
+  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  color: #a3c2d0;
+}
+
+/* ==========================================================================
+   10. RESPONSYWNOŚĆ (1024 / 768 / 640 / 390 / 320 px — ZERO OVERFLOW)
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .portal-grid { grid-template-columns: 1fr; }
+  .rail-sticky { position: static; }
+  .calc-grid, .contact-grid, .helm-feature { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 960px) {
+  .main-nav { display: none; }
+  .main-nav.is-open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    padding: 10px 16px 18px;
+    background: var(--surface);
+    border-bottom: 1.5px solid var(--brass);
+    box-shadow: var(--shadow-lg);
+  }
+  .main-nav.is-open a:not(.btn) {
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+  }
+  .main-nav.is-open .main-nav__cta {
+    display: inline-flex;
+    margin-top: 12px;
+    width: 100%;
+    color: var(--accent-ink);
+    background: var(--accent);
+    border-bottom: 0;
+    border-radius: var(--radius-pill);
+  }
+  .main-nav.is-open .main-nav__cta:hover {
+    background: var(--accent-hover);
+    color: var(--accent-ink);
+  }
+  .mobile-menu-btn { display: inline-flex; }
+  .table-swipe-hint { display: block; }
+  .finder-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .journey-steps, .route-stops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+  .topbar__left,
+  .topbar__email { display: none; }
+  .topbar__inner {
+    min-height: 44px;
+    padding-block: 4px;
+    justify-content: space-between;
+  }
+  .topbar__right {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .site-header__inner { min-height: 68px; padding-block: 6px; }
+  .brand__emblem { width: 48px; height: 48px; }
+  .brand__logo { width: 38px; height: 36px; }
+  .brand__name { font-size: 18px; }
+  .mobile-call-btn { display: inline-flex; }
+  .finder-bar, .fleet-grid, .table-notes, .benefits-grid, .route-stops, .calc-inputs, .form-grid, .footer-grid, .equip-list {
+    grid-template-columns: 1fr;
+  }
+  .featured-thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dialog-specs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dialog-header { padding: 12px 16px; }
+  .dialog-body { padding: 14px 16px 20px; gap: 14px; }
+  .dialog-gallery__main { aspect-ratio: 16 / 10; }
+  .header-actions .btn--primary { display: none; }
+  .hero__scrim {
+    background:
+      linear-gradient(180deg, rgba(0, 40, 62, 0.72) 0%, rgba(0, 51, 73, 0.64) 68%, var(--bg) 100%);
+  }
+  .hero__helm-watermark { width: 190px; height: 190px; right: -42px; color: rgba(255, 248, 224, 0.2); }
+}
+
+@media (max-width: 540px) {
+  .featured-stage {
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .featured-stage img {
+    aspect-ratio: 16 / 10;
+    height: auto;
+  }
+  .featured-stage__overlay {
+    position: static;
+    background: #003349;
+    padding: 14px 16px;
+  }
+  .featured-stage__overlay .btn { width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .journey-steps { grid-template-columns: 1fr; gap: 16px; }
+  .journey-strip { padding: 18px 16px 16px; }
+  .finder-bar { padding: 16px; }
+  .yacht-card__actions { grid-template-columns: 1fr; }
+  .featured-thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .topbar__inner { font-size: 12.5px; }
+  .hero__content { padding-block: 30px 58px; }
+  .hero h1 { font-size: clamp(1.85rem, 8.2vw, 2.3rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .brand__wheel,
+  .hero__helm-watermark { animation: none; }
+  .yacht-card,
+  .yacht-card__media img,
+  .thumb-btn,
+  .btn,
+  .journey-step__icon,
+  .journey-step__line > span,
+  .faq-item summary::after { transition: none; }
+}
